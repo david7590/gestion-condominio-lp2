@@ -168,6 +168,8 @@ dialog::backdrop { background:#0f172a66; backdrop-filter:blur(4px); }
 .mdc-data-table .mdc-data-table__table { width:100%; }
 .mdc-data-table .mdc-data-table__header-cell { position:sticky; top:0; z-index:1; background:#edf2fa; border-bottom:2px solid #f5b800; color:#162032; white-space:normal; }
 .mdc-data-table .mdc-data-table__cell { color:#162032; }
+.mdc-data-table td[data-acciones] { white-space:normal; }
+.mdc-data-table td[data-acciones] > button { white-space:nowrap; }
 .mdc-data-table .mdc-data-table__cell--numeric,.mdc-data-table .mdc-data-table__header-cell--numeric { text-align:right; font-variant-numeric:tabular-nums; }
 .mdc-data-table .mdc-data-table__row--selected .mdc-data-table__cell { background:#eff6ff; }
 .mdc-data-table .mdc-data-table__header-cell-wrapper { display:flex; align-items:center; gap:.25rem; }

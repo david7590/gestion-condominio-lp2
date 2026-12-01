@@ -37,7 +37,7 @@
 </table></div><p id="vacio" hidden>Sin resultados.</p>
 </section>
 <template id="fila">
-<tr><td data-celda="unidad"></td><td data-celda="persona"></td><td data-celda="rol"></td><td data-celda="reside"></td><td data-celda="responsablePago"></td><td data-celda="fechaInicio"></td><td data-celda="fechaFin"></td><td data-celda="activo"><span class="etiqueta"></span></td><td data-acciones><button type="button" data-editar hidden>Editar</button><button type="button" data-eliminar hidden>Eliminar</button></td>
+<tr><td data-celda="unidad"></td><td data-celda="persona"></td><td data-celda="rol"></td><td data-celda="reside"></td><td data-celda="responsablePago"></td><td data-celda="fechaInicio"></td><td data-celda="fechaFin"></td><td data-celda="activo"><span class="etiqueta"></span></td><td data-acciones><button type="button" data-editar hidden>Editar</button><button type="button" data-operacion="responsable-pago" hidden>Hacer responsable</button><button type="button" data-eliminar hidden>Eliminar</button></td>
 </tr>
 </template>
 <dialog id="editor" aria-labelledby="tituloEditor">
@@ -67,7 +67,7 @@
 <div class="campo">
 <label for="responsablePago">¿Es responsable de pago?</label>
 <div class="control"><select name="responsablePago" id="responsablePago" required data-defecto="false" data-bool><option value="true">Sí</option><option value="false">No</option></select>
-</div><small>El recibo sale a su nombre. Si la unidad ya tiene un responsable vigente, elige No para agregar a otro conviviente.</small>
+</div><small>El primer vínculo vigente requiere Sí. Para otro conviviente elige No. Si necesitas cambiar al responsable, usa Hacer responsable en la fila de la persona que asumirá el pago.</small>
 </div>
 <div class="campo">
 <label for="fechaInicio">Fecha de inicio</label>

@@ -13,7 +13,9 @@ import condominio.services.UnidadPersonaService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -43,5 +45,16 @@ public class UnidadPersonaController extends CrudController<UnidadPersona, Unida
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<UnidadPersonaResponse> asignar(@Valid @RequestBody UnidadPersonaRequest vinculo) {
         return ResponseEntity.status(HttpStatus.CREATED).body(ModelosApi.respuesta(vinculos.asignarLibre(ModelosApi.modelo(vinculo))));
+    }
+
+    @Operation(summary = "Transferir el pago a un vínculo vigente de la misma unidad")
+    @ApiResponse(responseCode = "200", description = "Responsable actualizado", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "404", description = "Vínculo no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "El vínculo no está vigente o cambió de unidad",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @PutMapping("/{id}/responsable-pago")
+    public ResponseEntity<UnidadPersonaResponse> transferirResponsabilidad(@PathVariable Long id) {
+        return ResponseEntity.ok(ModelosApi.respuesta(vinculos.transferirResponsabilidad(id)));
     }
 }

@@ -11,6 +11,7 @@ import condominio.repositories.UnidadRepository;
 import condominio.services.OcupacionService;
 import condominio.services.UnidadPersonaService;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -68,15 +69,27 @@ class UnidadPersonaServiceTest {
     @Test
     void convivienteSinResponsabilidadSeGuarda() {
         familiar.setResponsablePago(false);
+        when(vinculos.existsByUnidadIdAndResponsablePagoTrueAndFechaFinIsNull(1L)).thenReturn(true);
 
         assertFalse(servicio.guardar(familiar).getResponsablePago());
-        verify(vinculos, never()).existsByUnidadIdAndResponsablePagoTrueAndFechaFinIsNull(1L);
+        verify(vinculos).saveAndFlush(familiar);
+    }
+
+    @Test
+    void primerVinculoSinResponsableDevuelveConflicto() {
+        familiar.setResponsablePago(false);
+
+        var error = assertThrows(ConflictoNegocioException.class, () -> servicio.guardar(familiar));
+
+        assertTrue(error.getMessage().contains("Torre A - 101 debe tener un responsable de pago"));
+        verify(vinculos, never()).saveAndFlush(any());
     }
 
     @Test
     void editarElResponsableActualExcluyeSuPropioVinculo() {
         familiar.setId(10L);
         when(vinculos.findById(10L)).thenReturn(Optional.of(familiar));
+        when(vinculos.buscarIdUnidad(10L)).thenReturn(Optional.of(1L));
 
         assertTrue(servicio.guardar(familiar).getResponsablePago());
         verify(vinculos).existsByUnidadIdAndResponsablePagoTrueAndFechaFinIsNullAndIdNot(1L, 10L);
@@ -91,11 +104,44 @@ class UnidadPersonaServiceTest {
     }
 
     @Test
-    void duplicarElMismoRolVigenteTamBienEsConflicto() {
+    void duplicarElMismoRolVigenteTambienEsConflicto() {
         familiar.setResponsablePago(false);
+        when(vinculos.existsByUnidadIdAndResponsablePagoTrueAndFechaFinIsNull(1L)).thenReturn(true);
         when(vinculos.existeVigente(1L, 7L, "FAMILIAR", null)).thenReturn(true);
 
         assertThrows(ConflictoNegocioException.class, () -> servicio.guardar(familiar));
         verify(vinculos, never()).saveAndFlush(any());
+    }
+
+    @Test
+    void eliminarResponsableConOtroVinculoSeBloquea() {
+        familiar.setId(10L);
+        var conviviente = new UnidadPersona();
+        conviviente.setId(11L);
+        when(vinculos.findById(10L)).thenReturn(Optional.of(familiar));
+        when(vinculos.buscarIdUnidad(10L)).thenReturn(Optional.of(1L));
+        when(vinculos.findByUnidadIdAndFechaFinIsNull(1L)).thenReturn(List.of(familiar, conviviente));
+
+        assertThrows(ConflictoNegocioException.class, () -> servicio.eliminar(10L));
+        verify(vinculos, never()).delete(any());
+    }
+
+    @Test
+    void transferirLiberaElLugarAnteriorAntesDeGuardarElNuevo() {
+        familiar.setId(10L);
+        familiar.setResponsablePago(false);
+        var anterior = new UnidadPersona();
+        anterior.setId(11L);
+        anterior.setResponsablePago(true);
+        when(vinculos.findById(10L)).thenReturn(Optional.of(familiar));
+        when(vinculos.buscarIdUnidad(10L)).thenReturn(Optional.of(1L));
+        when(vinculos.findByUnidadIdAndFechaFinIsNull(1L)).thenReturn(List.of(anterior, familiar));
+
+        assertTrue(servicio.transferirResponsabilidad(10L).getResponsablePago());
+        assertFalse(anterior.getResponsablePago());
+        var orden = inOrder(ocupacion, vinculos);
+        orden.verify(ocupacion).bloquearUnidad(1L);
+        orden.verify(vinculos).saveAndFlush(anterior);
+        orden.verify(vinculos).saveAndFlush(familiar);
     }
 }

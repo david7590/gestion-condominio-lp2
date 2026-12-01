@@ -2,6 +2,7 @@ package condominio.repositories;
 
 import condominio.entities.UnidadPersona;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -10,6 +11,9 @@ public interface UnidadPersonaRepository extends JpaRepository<UnidadPersona, Lo
 
     /** Vínculos vigentes de una unidad (sin fecha de fin). */
     List<UnidadPersona> findByUnidadIdAndFechaFinIsNull(Long unidad);
+
+    @Query("select v.unidad.id from UnidadPersona v where v.id = :id")
+    Optional<Long> buscarIdUnidad(@Param("id") Long id);
 
     /** ¿La persona ya tiene un vínculo vigente con ese rol en la unidad? */
     @Query("select count(v) > 0 from UnidadPersona v where v.unidad.id = :unidad and v.persona.id = :persona"
