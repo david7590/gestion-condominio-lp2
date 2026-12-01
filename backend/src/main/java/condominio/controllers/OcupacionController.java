@@ -8,6 +8,10 @@ import condominio.dto.OcupacionDto;
 import condominio.dto.AccesoDto;
 
 import io.swagger.v3.oas.annotations.Operation;
+import condominio.dto.ErrorResponse;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.springframework.http.ResponseEntity;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
@@ -45,6 +49,11 @@ public class OcupacionController {
     }
 
     @Operation(summary = "Actualizar · limpieza")
+    @ApiResponse(responseCode = "204", description = "Estado de limpieza actualizado", content = @Content)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Recurso no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PutMapping("/api/unidades/{id}/limpieza")
     public ResponseEntity<Void> limpieza(@PathVariable long id, @Valid @RequestBody Limpieza datos) {
         ocupacion.limpiar(id, datos.estadoLimpieza());
@@ -53,6 +62,11 @@ public class OcupacionController {
 
 
     @Operation(summary = "Actualizar · limpieza lote")
+    @ApiResponse(responseCode = "204", description = "Estados de limpieza actualizados", content = @Content)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Recurso no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PutMapping("/api/unidades/limpieza-lote")
     public ResponseEntity<Void> limpiezaLote(@Valid @RequestBody LimpiezaLote datos) {
         ocupacion.limpiarLote(datos.unidades(), datos.estadoLimpieza());

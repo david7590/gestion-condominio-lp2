@@ -1,0 +1,96 @@
+{
+  "solicitudes": 21,
+  "aserciones": 40,
+  "aprobadas": 40,
+  "fallidas": 0,
+  "nota": "La primera corrida obtuvo 36 de 40 aserciones aprobadas. Las dos consultas DNI devolvieron 503 porque el backend no alcanzaba el servicio simulado. Se corrigió su dirección y se repitió la colección con un esquema ficticio nuevo. La corrida final completó una iteración en 16,436 segundos, con un tiempo medio de respuesta de 309 ms y sin omisiones.",
+  "casos": [
+    {
+      "caso": "Protección de rutas",
+      "http": 401
+    },
+    {
+      "caso": "Iniciar sesión anónima",
+      "http": 200
+    },
+    {
+      "caso": "Autenticar administrador demo",
+      "http": 200
+    },
+    {
+      "caso": "Actualizar CSRF autenticado",
+      "http": 200
+    },
+    {
+      "caso": "Rechazar escritura sin CSRF",
+      "http": 403
+    },
+    {
+      "caso": "Crear persona ficticia",
+      "http": 201
+    },
+    {
+      "caso": "Consultar persona",
+      "http": 200
+    },
+    {
+      "caso": "Actualizar teléfono",
+      "http": 200
+    },
+    {
+      "caso": "Rechazar DNI duplicado",
+      "http": 409
+    },
+    {
+      "caso": "Validar campos obligatorios",
+      "http": 400
+    },
+    {
+      "caso": "Eliminar persona ficticia",
+      "http": 204
+    },
+    {
+      "caso": "Consultar persona eliminada",
+      "http": 404
+    },
+    {
+      "caso": "Consultar morosidad inicial",
+      "http": 200
+    },
+    {
+      "caso": "Rechazar importe inferior a la cuota",
+      "http": 400
+    },
+    {
+      "caso": "Registrar el pago exacto",
+      "http": 201
+    },
+    {
+      "caso": "Impedir un segundo pago de la cuota",
+      "http": 409
+    },
+    {
+      "caso": "Consultar morosidad tras el pago",
+      "http": 200
+    },
+    {
+      "caso": "Consultar DNI con proveedor simulado",
+      "http": 200
+    },
+    {
+      "caso": "Propagar DNI no encontrado",
+      "http": 404
+    },
+    {
+      "caso": "Consultar contrato Swagger",
+      "http": 200
+    },
+    {
+      "caso": "Cerrar sesión",
+      "http": 204
+    }
+  ],
+  "ejecutor": "Postman de escritorio, Collection Runner",
+  "fecha": "2026-11-30",
+  "entorno": "MySQL con datos ficticios y proveedor de DNI simulado"
+}

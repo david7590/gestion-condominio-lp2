@@ -131,6 +131,35 @@
       ]
     },
     {
+      "name": "Rechazar escritura sin CSRF",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/personas",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403 sin CSRF\",function(){pm.response.to.have.status(403);});",
+              "pm.test(\"ErrorResponse uniforme\",function(){pm.expect(pm.response.json()).to.include.keys(\"timestamp\",\"status\",\"error\",\"message\",\"path\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "Crear persona ficticia",
       "request": {
         "method": "POST",

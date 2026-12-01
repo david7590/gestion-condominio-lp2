@@ -1,6 +1,10 @@
 package condominio.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
+import condominio.dto.ErrorResponse;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 import condominio.entities.Entidad;
 import condominio.dto.RegistroResponse;
@@ -36,18 +40,31 @@ public abstract class CrudController<T extends Entidad, I, O extends RegistroRes
     }
 
     @Operation(summary = "Listar registros")
+    @ApiResponse(responseCode = "200", description = "Lista de registros", useReturnTypeSchema = true)
     @GetMapping
     public ResponseEntity<List<O>> listar() {
         return ResponseEntity.ok(service.listar().stream().map(respuesta).toList());
     }
 
     @Operation(summary = "Consultar un registro por su identificador")
+    @ApiResponse(responseCode = "200", description = "Registro encontrado", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Recurso no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @GetMapping("/{id}")
     public ResponseEntity<O> obtener(@PathVariable Long id) {
         return ResponseEntity.ok(respuesta.apply(service.buscarPorId(id)));
     }
 
     @Operation(summary = "Crear un registro")
+    @ApiResponse(responseCode = "201", description = "Registro creado", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Recurso no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "Conflicto con el estado del recurso o con un registro existente",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PostMapping
     public ResponseEntity<O> crear(@Valid @RequestBody I datos) {
         T body = modelo.apply(datos);
@@ -59,6 +76,13 @@ public abstract class CrudController<T extends Entidad, I, O extends RegistroRes
     }
 
     @Operation(summary = "Actualizar un registro")
+    @ApiResponse(responseCode = "200", description = "Registro actualizado", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Recurso no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "Conflicto con el estado del recurso o con un registro existente",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PutMapping("/{id}")
     public ResponseEntity<O> actualizar(@PathVariable Long id, @Valid @RequestBody I datos) {
         T body = modelo.apply(datos);
@@ -67,6 +91,13 @@ public abstract class CrudController<T extends Entidad, I, O extends RegistroRes
     }
 
     @Operation(summary = "Eliminar un registro")
+    @ApiResponse(responseCode = "204", description = "Registro eliminado", content = @Content)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Recurso no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "Conflicto con el estado del recurso o con un registro existente",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         service.eliminar(id);

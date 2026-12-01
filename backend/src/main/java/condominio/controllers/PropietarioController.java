@@ -5,6 +5,9 @@ import condominio.services.SesionService;
 import condominio.dto.AccesoDto;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 import condominio.services.PropietarioService;
@@ -39,6 +42,13 @@ public class PropietarioController {
     }
 
     @Operation(summary = "Registrar o ejecutar · registrar pago")
+    @ApiResponse(responseCode = "201", description = "Pago registrado para revisión", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Recurso no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "Conflicto con el estado del recurso o con un registro existente",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PostMapping("/pagos")
     public ResponseEntity<RegistroCreado> registrarPago(@RequestAttribute(SesionService.ACTOR) AccesoDto.Usuario usuario,
             @Valid @RequestBody PagoRequest datos) {
@@ -46,6 +56,13 @@ public class PropietarioController {
     }
 
     @Operation(summary = "Registrar o ejecutar · comprobante")
+    @ApiResponse(responseCode = "204", description = "Comprobante adjuntado", content = @Content)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Recurso no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "Conflicto con el estado del recurso o con un registro existente",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PostMapping(value = "/pagos/{id}/comprobante", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Void> comprobante(@RequestAttribute(SesionService.ACTOR) AccesoDto.Usuario usuario,
             @PathVariable long id, @RequestParam("archivo") MultipartFile archivo) {
@@ -60,6 +77,13 @@ public class PropietarioController {
     }
 
     @Operation(summary = "Registrar o ejecutar · registrar incidencia")
+    @ApiResponse(responseCode = "201", description = "Incidencia registrada", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Recurso no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "Conflicto con el estado del recurso o con un registro existente",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PostMapping("/incidencias")
     public ResponseEntity<RegistroCreado> registrarIncidencia(@RequestAttribute(SesionService.ACTOR) AccesoDto.Usuario usuario,
             @Valid @RequestBody IncidenciaRequest datos) {

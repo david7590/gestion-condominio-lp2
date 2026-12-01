@@ -1,6 +1,9 @@
 package condominio.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 import condominio.dto.*;
@@ -29,6 +32,13 @@ public class UnidadPersonaController extends CrudController<UnidadPersona, Unida
     }
 
     @Operation(summary = "Registrar o ejecutar · asignar")
+    @ApiResponse(responseCode = "201", description = "Vínculo de ocupación creado", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Recurso no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "Conflicto con el estado del recurso o con un registro existente",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PostMapping("/asignar")
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<UnidadPersonaResponse> asignar(@Valid @RequestBody UnidadPersonaRequest vinculo) {

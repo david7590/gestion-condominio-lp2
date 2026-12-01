@@ -1,6 +1,8 @@
 package condominio.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.springframework.http.ResponseEntity;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
@@ -21,6 +23,7 @@ public class BitacoraController {
 
     // El interceptor registra la apertura del compositor. WhatsApp confirma el envío fuera del sistema.
     @Operation(summary = "Registrar o ejecutar · apertura whats app")
+    @ApiResponse(responseCode = "204", description = "Apertura registrada", content = @Content)
     @PostMapping("/whatsapp-evento")
     public ResponseEntity<Void> aperturaWhatsApp() {
         return ResponseEntity.noContent().build();

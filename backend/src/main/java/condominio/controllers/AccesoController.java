@@ -9,6 +9,10 @@ import condominio.dto.EstadoCuentaResponse;
 import condominio.dto.LoginResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
+import condominio.dto.ErrorResponse;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 import condominio.services.AccesoService;
@@ -58,6 +62,15 @@ public class AccesoController {
     }
 
     @Operation(summary = "Registrar una cuenta")
+    @ApiResponse(responseCode = "201", description = "Cuenta creada", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "403", description = "La sesión, el rol o el token CSRF no permiten la operación",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "Conflicto con el estado del recurso o con un registro existente",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "429", description = "Se superó el límite de intentos",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PostMapping("/registro")
     public ResponseEntity<EstadoCuentaResponse> registrar(@Valid @RequestBody AccesoDto.Registro registro) {
         var alta = acceso.registrar(registro);
@@ -65,12 +78,22 @@ public class AccesoController {
     }
 
     @Operation(summary = "Iniciar sesión")
+    @ApiResponse(responseCode = "200", description = "Sesión iniciada", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "401", description = "Se requiere autenticación o las credenciales son inválidas",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "403", description = "La sesión, el rol o el token CSRF no permiten la operación",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "429", description = "Se superó el límite de intentos",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@Valid @RequestBody Login login, HttpServletRequest solicitud) {
         return ResponseEntity.ok(sesiones.login(login, solicitud));
     }
 
     @Operation(summary = "Cerrar sesión")
+    @ApiResponse(responseCode = "204", description = "Sesión cerrada", content = @Content)
     @PostMapping("/salir")
     public ResponseEntity<Void> salir(HttpServletRequest solicitud) {
         sesiones.salir(solicitud);
@@ -99,6 +122,13 @@ public class AccesoController {
 
 
     @Operation(summary = "Actualizar · cambiar estado")
+    @ApiResponse(responseCode = "204", description = "Estado actualizado", content = @Content)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Recurso no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "Conflicto con el estado del recurso o con un registro existente",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PutMapping("/usuarios/{id}/estado")
     public ResponseEntity<Void> cambiarEstado(@PathVariable long id, @Valid @RequestBody Estado estado, HttpServletRequest solicitud) {
         sesiones.cambiarEstado(id, estado, solicitud);
@@ -106,6 +136,13 @@ public class AccesoController {
     }
 
     @Operation(summary = "Actualizar · restablecer clave")
+    @ApiResponse(responseCode = "204", description = "Clave actualizada", content = @Content)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Recurso no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "Conflicto con el estado del recurso o con un registro existente",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PutMapping("/usuarios/{id}/clave")
     public ResponseEntity<Void> restablecerClave(@PathVariable long id, @Valid @RequestBody NuevaClave clave,
             HttpServletRequest solicitud) {
@@ -121,6 +158,13 @@ public class AccesoController {
     }
 
     @Operation(summary = "Crear cuenta para un empleado")
+    @ApiResponse(responseCode = "201", description = "Cuenta de empleado creada", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Recurso no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "Conflicto con el estado del recurso o con un registro existente",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PostMapping("/usuarios/empleados")
     public ResponseEntity<AccesoDto.Alta> registrarEmpleado(@Valid @RequestBody CuentaEmpleado datos) {
         return ResponseEntity.status(HttpStatus.CREATED).body(
@@ -129,6 +173,13 @@ public class AccesoController {
 
 
     @Operation(summary = "Actualizar · asignar")
+    @ApiResponse(responseCode = "204", description = "Rol asignado", content = @Content)
+    @ApiResponse(responseCode = "400", description = "Solicitud inválida",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Recurso no encontrado",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "Conflicto con el estado del recurso o con un registro existente",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PutMapping("/usuarios/{id}")
     public ResponseEntity<Void> asignar(@PathVariable long id, @Valid @RequestBody Rol rol, HttpServletRequest solicitud) {
         sesiones.asignar(id, rol, solicitud);
