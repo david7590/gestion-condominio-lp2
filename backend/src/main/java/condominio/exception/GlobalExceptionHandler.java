@@ -16,6 +16,7 @@ import org.springframework.web.multipart.support.MissingServletRequestPartExcept
 import condominio.dto.ErrorResponse;
 import java.time.Instant;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
@@ -58,6 +59,13 @@ public class GlobalExceptionHandler {
         return respuesta(HttpStatus.BAD_REQUEST, "Hay datos que no cumplen las validaciones", detalles); // 400
     }
 
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<ErrorResponse> camposInvalidos(ConstraintViolationException ex) {
+        Map<String, String> detalles = new LinkedHashMap<>();
+        ex.getConstraintViolations().forEach(v -> detalles.put(v.getPropertyPath().toString(), v.getMessage()));
+        return respuesta(HttpStatus.BAD_REQUEST, "Hay datos que no cumplen las validaciones", detalles);
+    }
+
     @ExceptionHandler({IllegalArgumentException.class, HttpMessageNotReadableException.class,
             MethodArgumentTypeMismatchException.class, MissingServletRequestPartException.class})
     public ResponseEntity<ErrorResponse> peticionIncorrecta(Exception ex) {
@@ -77,8 +85,8 @@ public class GlobalExceptionHandler {
         return respuesta(HttpStatus.BAD_REQUEST, "El archivo es demasiado grande (máximo 5 MB)", null); // 400
     }
 
-    @ExceptionHandler(IllegalStateException.class)
-    public ResponseEntity<ErrorResponse> reglaDeNegocio(IllegalStateException ex) {
+    @ExceptionHandler({ConflictoNegocioException.class, IllegalStateException.class})
+    public ResponseEntity<ErrorResponse> reglaDeNegocio(RuntimeException ex) {
         return respuesta(HttpStatus.CONFLICT, ex.getMessage(), null);                 // 409
     }
 
@@ -86,7 +94,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> integridad(DataIntegrityViolationException ex) {
         String detalle = String.valueOf(ex.getMostSpecificCause().getMessage());
         String mensaje;
-        if (detalle.contains("Cannot delete or update a parent row")) {
+        if (detalle.contains("uk_unidad_responsable_vigente")) {
+            mensaje = "El departamento ya cuenta con un responsable de pago registrado";
+        } else if (detalle.contains("Cannot delete or update a parent row")) {
             mensaje = "No se puede eliminar: el registro tiene datos relacionados en otros módulos";
         } else if (detalle.contains("Duplicate entry")) {
             mensaje = "Ya existe un registro con ese valor único (documento, RUC, nombre, etc.)";

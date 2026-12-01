@@ -18,7 +18,7 @@ public class UnidadPersonaRequest {
     @Schema(name = "reside")
     @NotNull(message = "Indique si reside en la unidad") public Boolean reside = true;
 
-    @Schema(name = "responsablePago")
+    @Schema(name = "responsablePago", description = "Marca al único responsable de pago vigente de la unidad", example = "true")
     @NotNull(message = "Indique si es responsable de pago") public Boolean responsablePago = false;
 
     @Schema(name = "fechaInicio")

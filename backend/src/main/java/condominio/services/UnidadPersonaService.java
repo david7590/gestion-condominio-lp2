@@ -1,6 +1,7 @@
 package condominio.services;
 
 import condominio.entities.UnidadPersona;
+import condominio.exception.ConflictoNegocioException;
 import condominio.repositories.PersonaRepository;
 import condominio.repositories.UnidadPersonaRepository;
 import condominio.repositories.UnidadRepository;
@@ -48,7 +49,7 @@ public class UnidadPersonaService extends CrudService<UnidadPersona> {
      * Reglas:
      * <ul>
      *   <li>Con fecha de fin el vínculo es historial; sin fecha de fin está vigente.</li>
-     *   <li>Solo un responsable de pago vigente por unidad, y debe ser propietario o inquilino.</li>
+     *   <li>Solo un responsable de pago vigente por unidad.</li>
      *   <li>La misma persona no puede tener dos veces el mismo rol vigente en la unidad.</li>
      * </ul>
      */
@@ -66,17 +67,20 @@ public class UnidadPersonaService extends CrudService<UnidadPersona> {
         }
 
         Long unidad = e.getUnidad().getId();
-        if (Boolean.TRUE.equals(e.getResponsablePago())) {
-            if ("FAMILIAR".equals(e.getRol())) {
-                throw new IllegalStateException("El responsable de pago debe ser el propietario o el inquilino");
-            }
-            if (vinculoRepo.existeResponsable(unidad, e.getId())) {
-                throw new IllegalStateException("La unidad ya tiene un responsable de pago vigente; quítele esa marca primero");
-            }
+        if (Boolean.TRUE.equals(e.getResponsablePago()) && tieneOtroResponsable(unidad, e.getId())) {
+            var departamento = e.getUnidad();
+            throw new ConflictoNegocioException("El departamento " + departamento.getBloque().getNombre()
+                    + " - " + departamento.getNumero() + " ya cuenta con un responsable de pago registrado");
         }
 
         if (e.getActivo() && vinculoRepo.existeVigente(unidad, e.getPersona().getId(), e.getRol(), e.getId())) {
-            throw new IllegalStateException("Esta persona ya figura como " + e.getRol().toLowerCase() + " vigente de la unidad");
+            throw new ConflictoNegocioException("Esta persona ya figura como " + e.getRol().toLowerCase() + " vigente de la unidad");
         }
+    }
+
+    private boolean tieneOtroResponsable(Long unidad, Long vinculo) {
+        return vinculo == null
+                ? vinculoRepo.existsByUnidadIdAndResponsablePagoTrueAndFechaFinIsNull(unidad)
+                : vinculoRepo.existsByUnidadIdAndResponsablePagoTrueAndFechaFinIsNullAndIdNot(unidad, vinculo);
     }
 }

@@ -86,7 +86,12 @@ const Sesion = (() => {
         if(response.status===401&&new URL(url,location.href).pathname!=='/api/acceso/login') cerrarSesionLocal();
         if (response.ok && options.archivo) return response;
         const data = response.headers.get('Content-Type')?.includes('json') ? await response.json() : null;
-        if (!response.ok) throw new Error(data?.detalles ? Object.values(data.detalles).join(' · ') : data?.mensaje || 'HTTP '+response.status);
+        if (!response.ok) {
+            const detalles=data?.detalles ? Object.values(data.detalles).join(' · ') : '';
+            const error=new Error(detalles || data?.message || data?.mensaje || 'HTTP '+response.status);
+            error.status=response.status;
+            throw error;
+        }
         if (options.notificar !== false) notificarPeticion(url,method,data);
         return data;
     }
@@ -742,6 +747,8 @@ const Tablas = {
             if (!valida(form)) return;
             const boton=evento.submitter;
             boton.disabled=true;
+            const alerta=form.querySelector('[data-error]');
+            alerta.textContent='';
             const url=actual?.id ? API+'/'+actual.id : hooks.destino?.() || API;
             try {
                 const registro=await tabla.durante(()=>Sesion.pedir(url,{method:actual?.id?'PUT':'POST',body:hooks.cuerpo?.(datosFormulario(form)) ?? datosFormulario(form)}));
@@ -749,7 +756,7 @@ const Tablas = {
                 editor.close();
                 mensaje.textContent='Registro guardado.';
                 await cargar();
-            } catch(e) { form.querySelector('[data-error]').textContent=e.message; }
+            } catch(e) { alerta.textContent=e.message; }
             finally { boton.disabled=false; }
         });
         form?.setAttribute('novalidate','');

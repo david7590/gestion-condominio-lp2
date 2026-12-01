@@ -8,7 +8,6 @@ import org.springframework.data.repository.query.Param;
 
 public interface UnidadPersonaRepository extends JpaRepository<UnidadPersona, Long> {
 
-    /** Vínculos vigentes de una unidad. */
     /** Vínculos vigentes de una unidad (sin fecha de fin). */
     List<UnidadPersona> findByUnidadIdAndFechaFinIsNull(Long unidad);
 
@@ -18,9 +17,7 @@ public interface UnidadPersonaRepository extends JpaRepository<UnidadPersona, Lo
     boolean existeVigente(@Param("unidad") Long unidad, @Param("persona") Long persona,
                           @Param("rol") String rol, @Param("excluir") Long excluir);
 
-    /** ¿La unidad ya tiene otro responsable de pago vigente? */
-    @Query("select count(v) > 0 from UnidadPersona v where v.unidad.id = :unidad and v.responsablePago = true"
-            + " and v.fechaFin is null and (:excluir is null or v.id <> :excluir)")
-    boolean existeResponsable(@Param("unidad") Long unidad, @Param("excluir") Long excluir);
+    boolean existsByUnidadIdAndResponsablePagoTrueAndFechaFinIsNull(Long unidad);
 
+    boolean existsByUnidadIdAndResponsablePagoTrueAndFechaFinIsNullAndIdNot(Long unidad, Long id);
 }

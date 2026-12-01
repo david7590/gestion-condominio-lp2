@@ -5,7 +5,6 @@ Tablas.iniciar("/api/unidad-personas", contexto => {
     hooks.analitica=filas=>Analitica.barras('Vínculos vigentes por rol',
         Analitica.series(filas.filter(v=>v.activo),v=>Analitica.etiqueta(v.rol)));
     const API = "/api/unidad-personas";
-    hooks.cuerpo=datos=>({...datos,porcentajePropiedad:null});
     const parametros=new URLSearchParams(location.search);
     let asignando=false;
     const personaNueva=document.querySelector('#personaNueva');

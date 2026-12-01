@@ -8,7 +8,7 @@ Requiere JDK 21, Maven y MySQL 8. El proyecto configura Hibernate con `spring.jp
 
 - **Demostración desde cero.** Ejecuta `database.sql` sobre un esquema vacío. Crea condominios_academico con 5 personas, 5 departamentos, 6 cuotas, 5 pagos y 5 cuentas ficticias inactivas.
 - **Primer administrador.** Al iniciar, el servidor muestra el código inicial en la consola local. Abre el formulario de registro, usa ese código y elige tu propia contraseña. Para usar la colección Postman, configura sus variables correoDemo y claveDemo en el entorno local.
-- **Base existente.** Aplica la migración 11 sobre condominios_db únicamente si corresponde a tu instalación.
+- **Base existente.** Aplica la migración 11 sobre `condominios_db` cuando corresponda. Después ejecuta `backend/database/13_responsable_pago_vigente.sql` para impedir responsables de pago vigentes duplicados.
 
 En PowerShell moderno, desde esta carpeta:
 

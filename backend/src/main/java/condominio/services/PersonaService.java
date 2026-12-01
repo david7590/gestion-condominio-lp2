@@ -1,6 +1,7 @@
 package condominio.services;
 
 import condominio.entities.Residente;
+import condominio.exception.ConflictoNegocioException;
 import condominio.repositories.PersonaRepository;
 import java.util.Locale;
 import java.util.Objects;
@@ -29,7 +30,7 @@ public class PersonaService extends CrudService<Residente> {
                 || !Objects.equals(persona.getNroDocumento(), anterior.getNroDocumento())) {
             tipos.validar(persona.getTipoDocumento(), persona.getNroDocumento());
             if (personas.existsByTipoDocumentoAndNroDocumento(persona.getTipoDocumento(), persona.getNroDocumento())) {
-                throw new IllegalStateException("Ya existe una persona con ese documento");
+                throw new ConflictoNegocioException("Ya existe una persona con ese documento");
             }
         }
         if (anterior != null) {

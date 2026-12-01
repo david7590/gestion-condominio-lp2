@@ -36,7 +36,7 @@ public class UnidadPersona implements Entidad {
     private Boolean reside = true;
 
     @NotNull(message = "Indique si es responsable de pago")
-    @Column(nullable = false)
+    @Column(name = "responsable_pago", nullable = false)
     private Boolean responsablePago = false;
 
     @NotNull(message = "Fecha de inicio es obligatoria")

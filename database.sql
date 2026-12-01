@@ -145,7 +145,11 @@ CREATE TABLE unidad_persona (
     fecha_inicio          DATE          NOT NULL,
     fecha_fin             DATE          NULL                   COMMENT 'NULL = vínculo vigente',
     observacion           VARCHAR(200)  NULL,
+    unidad_responsable_vigente BIGINT GENERATED ALWAYS AS (
+        CASE WHEN responsable_pago = b'1' AND fecha_fin IS NULL THEN id_unidad END
+    ) VIRTUAL,
     PRIMARY KEY (id),
+    UNIQUE KEY uk_unidad_responsable_vigente (unidad_responsable_vigente),
     CONSTRAINT fk_up_unidad  FOREIGN KEY (id_unidad)  REFERENCES unidad (id),
     CONSTRAINT fk_up_persona FOREIGN KEY (id_persona) REFERENCES persona (id),
     CONSTRAINT ck_up_rol     CHECK (rol IN ('PROPIETARIO', 'INQUILINO', 'FAMILIAR')),
