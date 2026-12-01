@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Configuración · HabitadEX</title>
+<link rel="stylesheet" href="/css/global.css">
+<link rel="stylesheet" href="/css/configuracion.css">
+<script defer src="/js/navbar.js"></script>
+<script defer src="/js/configuracion.js"></script>
+</head>
+<body data-pagina="configuracion">
+<aside id="navbar" aria-label="Navegación principal"></aside>
+<main>
+    <h1>Configuración empresarial</h1>
+    <p id="mensaje" role="status"></p>
+    <nav class="pestanas" aria-label="Herramientas de configuración">
+        <button type="button" data-panel="perfil" aria-controls="perfil" aria-pressed="true">Seguridad y contraseña</button>
+        <button type="button" data-panel="correo" aria-controls="correo" aria-pressed="false">Correo SMTP</button>
+        <button type="button" data-panel="cobranza" aria-controls="cobranza" aria-pressed="false">Cobranza y mora</button>
+        <button type="button" data-panel="whatsapp" aria-controls="whatsapp" aria-pressed="false">Plantillas WhatsApp</button>
+        <button type="button" data-panel="auditoria" aria-controls="auditoria" aria-pressed="false">Respaldos SQL y auditoría</button>
+    </nav>
+    <section id="perfil" class="panel ajustes">
+        <h2>Cuenta activa</h2>
+        <form id="formPerfil">
+            <div class="campos">
+                <label>Correo <input name="correo" type="email" maxlength="190" required autocomplete="email"></label>
+                <label>Contraseña actual <input name="claveActual" type="password" maxlength="128" required autocomplete="current-password"></label>
+                <label>Nueva contraseña <input name="claveNueva" type="password" minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="nivelClave">
+                <meter min="0" max="5" value="0" id="fortalezaClave" aria-label="Fortaleza de contraseña"></meter><small id="nivelClave">Mínimo 12 caracteres</small></label>
+                <label>Confirmar nueva contraseña <input name="confirmacion" type="password" maxlength="128" autocomplete="new-password"></label>
+            </div>
+            <div class="botones"><button type="button" id="verClaves" class="boton-discreto" aria-pressed="false">Mostrar contraseñas</button><button>Guardar cuenta</button></div>
+        </form>
+        <h3>Sesiones activas</h3>
+        <div class="tabla"><table><thead><tr><th>Cuenta</th><th>Rol</th><th>Inicio</th><th>Última actividad</th><th>Estado</th></tr></thead><tbody id="sesiones"></tbody></table></div>
+        <h3>Roles del sistema</h3>
+        <div class="tabla"><table><thead><tr><th>Rol</th><th>Descripción</th></tr></thead><tbody id="rolesActivos"></tbody></table></div>
+    </section>
+    <section id="correo" class="panel ajustes" hidden>
+        <h2>Correo SMTP</h2>
+        <p id="estadoSmtp" role="status"></p>
+        <form id="formSmtp">
+            <div class="campos">
+                <label>Servidor para la prueba <input name="host" value="smtp.gmail.com" readonly></label>
+                <label>Puerto <select name="puerto"><option value="587">587 · STARTTLS</option><option value="465">465 · TLS</option></select></label>
+                <label>Cuenta de Google <input name="remitente" type="email" required maxlength="190" autocomplete="off"></label>
+                <label>Contraseña de aplicación <input name="claveAplicacion" type="password" required maxlength="40" autocomplete="off"></label>
+            </div>
+            <p class="ayuda-config">La prueba valida Gmail y activa las credenciales hasta el próximo reinicio. Para desplegar con otro proveedor usa SMTP_HOST y SMTP_PORT.</p>
+            <div class="botones"><button>Probar conexión SMTP</button></div>
+        </form>
+    </section>
+    <section id="cobranza" class="panel ajustes" hidden>
+        <h2>Reglas de cobranza y mora</h2>
+        <label class="campo regla-condominio">Condominio <select id="condominioCobranza" required></select></label>
+        <form id="formCobranza">
+            <div class="campos">
+                <label>Moneda <input value="PEN · S/" readonly></label>
+                <label>Día de emisión mensual <input name="diaEmision" type="number" required min="1" max="28"></label>
+                <label>Días de gracia antes del interés <input name="diasGracia" type="number" required min="0" max="90"></label>
+                <label>Tasa de mora mensual (%) <input name="tasaMora" type="number" required min="0" max="10" step=".01"></label>
+            </div>
+            <label class="regla-check"><input name="emisionAutomatica" type="checkbox"> Generar recibos automáticamente</label>
+            <p class="ayuda-config">La emisión procesa el periodo abierto del mes a partir del día seleccionado cuando ya tiene gastos y una distribución válida.</p>
+            <div class="botones"><button>Guardar reglas</button></div>
+        </form>
+    </section>
+    <section id="whatsapp" class="panel ajustes" hidden>
+        <h2>Plantillas WhatsApp</h2>
+        <p class="ayuda-config">Variables disponibles <code>{unidad}</code> <code>{propietario}</code> <code>{monto}</code> <code>{periodo}</code> <code>{estado}</code></p>
+        <form id="formPlantillas">
+            <div id="camposPlantillas" class="campos plantillas-campos"></div>
+            <div class="botones"><button>Guardar plantillas</button></div>
+        </form>
+    </section>
+    <section id="auditoria" class="panel ajustes" hidden>
+        <h2>Respaldos SQL y auditoría</h2>
+        <p id="estadoAuditoria" class="estado-vivo" role="status"></p>
+        <p class="ayuda-config">El respaldo contiene los datos de toda la base administrada, incluidas cuentas y registros personales.</p>
+        <div class="botones"><button id="descargarSql">Descargar respaldo SQL</button></div>
+        <h3>Últimos eventos</h3>
+        <div class="tabla"><table><thead><tr><th>Fecha</th><th>Cuenta</th><th>Acción</th><th>Registro</th></tr></thead><tbody id="eventosAuditoria"></tbody></table></div>
+        <p id="auditoriaVacia" hidden>Sin eventos de auditoría.</p>
+    </section>
+</main>
+</body>
+</html>

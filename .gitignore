@@ -1,0 +1,27 @@
+target/
+nbproject/private/
+.idea/
+*.iml
+
+uploads/
+
+# archivos que generan los editores (VS Code / Eclipse); NetBeans no los usa
+.vscode/
+.settings/
+.project
+.classpath
+
+# Los respaldos pueden contener datos privados del condominio.
+backend/database/respaldo/*.sql
+
+# Credenciales locales fuera del repositorio.
+/application-local-secrets.properties
+
+# Archivos privados y temporales
+backend/database/respaldo/
+.env
+.env.*
+~$*
+*.log
+*.p12
+*.pem

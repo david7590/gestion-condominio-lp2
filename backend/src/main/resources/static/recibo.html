@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recibos · HabitadEX</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.css">
+<script defer src="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.js"></script>
+<script defer src="/js/tabla-mdc.js"></script>
+<link rel="stylesheet" href="/css/global.css">
+<link rel="stylesheet" href="/css/recibo.css">
+<script defer src="/js/navbar.js"></script>
+<script defer src="/js/ambito.js"></script>
+<script defer src="/js/analitica.js"></script>
+<script defer src="/js/recibo.js"></script>
+</head>
+<body data-pagina="recibo">
+<aside id="navbar" aria-label="Navegación principal">
+</aside>
+<main>
+<h1>Recibos</h1>
+<p id="mensaje" role="status"></p>
+<section class="filtros" aria-label="Filtros">
+<label>Buscar <input id="buscar" type="search" placeholder="Buscar en la tabla">
+</label>
+<label>Estado <select id="filtro"><option value="">Todos</option></select>
+</label><button id="nuevo" type="button" hidden>Nuevo registro</button><button id="actualizarMoras" type="button" hidden>Actualizar moras</button>
+</section>
+<section class="panel tabla mdc-data-table mdc-data-table--sticky-header"><div class="mdc-data-table__table-container"><table class="mdc-data-table__table" aria-label="Registros">
+<thead>
+<tr><th scope="col" data-columna="nroRecibo">N.º de recibo</th><th scope="col" data-columna="unidad">Unidad</th><th scope="col" data-columna="responsable">Responsable</th><th scope="col" data-columna="fechaVencimiento">Vencimiento</th><th scope="col" data-columna="total">Total</th><th scope="col" data-columna="saldo">Saldo</th><th scope="col" data-columna="estado">Estado</th><th scope="col" data-acciones>Acciones</th>
+</tr>
+</thead>
+<tbody id="filas">
+</tbody>
+</table></div><p id="vacio" hidden>Sin resultados.</p>
+</section>
+<template id="fila">
+<tr><td data-celda="nroRecibo"></td><td data-celda="unidad"></td><td data-celda="responsable"></td><td data-celda="fechaVencimiento"></td><td data-celda="total"></td><td data-celda="saldo"></td><td data-celda="estado"><span class="etiqueta"></span></td><td data-acciones><button type="button" data-editar hidden>Editar</button><button type="button" data-eliminar hidden>Eliminar</button><button type="button" data-operacion="detalle">Detalle</button></td>
+</tr>
+</template>
+<dialog id="detalle" aria-labelledby="tituloDetalle">
+<template id="lineaRecibo"><li></li></template>
+<h2 id="tituloDetalle">Detalle del recibo</h2><p id="detalleTexto"></p><ol id="lineas"></ol>
+<form method="dialog"><button>Cerrar</button>
+</form>
+</dialog>
+</main>
+</body>
+</html>

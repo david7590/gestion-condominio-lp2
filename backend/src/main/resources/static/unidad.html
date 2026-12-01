@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unidades · HabitadEX</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.css">
+<script defer src="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.js"></script>
+<script defer src="/js/tabla-mdc.js"></script>
+<link rel="stylesheet" href="/css/global.css">
+<link rel="stylesheet" href="/css/unidad.css">
+<script defer src="/js/navbar.js"></script>
+<script defer src="/js/ambito.js"></script>
+<script defer src="/js/analitica.js"></script>
+<script defer src="/js/unidad.js"></script>
+</head>
+<body data-pagina="unidad">
+<aside id="navbar" aria-label="Navegación principal">
+</aside>
+<main>
+<h1>Unidades</h1>
+<p id="mensaje" role="status"></p>
+<section class="filtros" aria-label="Filtros" hidden>
+<label>Buscar <input id="buscar" type="search" placeholder="Buscar en la tabla">
+</label>
+<label>Limpieza <select id="filtro"><option value="">Todas</option></select>
+</label><button id="nuevo" type="button" hidden>Nuevo registro</button><button id="recalcular" type="button" hidden>Recalcular alícuotas</button>
+<label id="campoDisponibilidad" hidden>Disponibilidad<select id="filtroDisponibilidad"><option value="">Todas</option><option value="1">Libre</option><option value="2">Ocupada</option><option value="3">Mantenimiento</option></select></label>
+</section>
+<section class="panel tabla mdc-data-table mdc-data-table--sticky-header" hidden><div class="mdc-data-table__table-container"><table class="mdc-data-table__table" aria-label="Registros">
+<thead>
+<tr><th scope="col" data-columna="bloque">Torre / bloque</th><th scope="col" data-columna="numero">Número</th><th scope="col" data-columna="piso">Piso</th><th scope="col" data-columna="tipo">Tipo</th><th scope="col" data-columna="precio">Precio (S/)</th><th scope="col" data-columna="disponibilidad">Disponibilidad</th><th scope="col" data-columna="estadoLimpieza">Limpieza</th><th scope="col" data-columna="capacidad">Capacidad (personas)</th><th scope="col" data-columna="descripcion">Descripción y características</th><th scope="col" data-acciones>Acciones</th>
+</tr>
+</thead>
+<tbody id="filas">
+</tbody>
+</table></div><p id="vacio" hidden>Sin resultados.</p>
+</section>
+<template id="fila">
+<tr><td data-celda="bloque"></td><td data-celda="numero"></td><td data-celda="piso"></td><td data-celda="tipo"></td><td data-celda="precio"></td><td data-celda="disponibilidad"><span class="etiqueta"></span></td><td data-celda="estadoLimpieza"><span class="etiqueta"></span></td><td data-celda="capacidad"></td><td data-celda="descripcion"></td><td data-acciones><button type="button" data-editar hidden>Editar</button><button type="button" data-eliminar hidden>Eliminar</button><button type="button" data-operacion="limpieza" hidden>Actualizar limpieza</button></td>
+</tr>
+</template>
+<dialog id="editor" aria-labelledby="tituloEditor">
+<form id="formulario">
+<h2 id="tituloEditor">Unidades</h2>
+<div class="campos">
+<div class="campo">
+<label for="bloque">Torre / bloque</label>
+<div class="control"><select name="bloque" id="bloque" required data-fk="bloques"><option value="">Seleccionar</option></select>
+</div>
+</div>
+<div class="campo">
+<label for="numero">Número</label>
+<div class="control"><input type="text" name="numero" id="numero" required maxlength="10" pattern="[A-Z0-9][A-Z0-9\-]{0,9}">
+</div><small>Ej.: 101, E-12, D-03</small>
+</div>
+<div class="campo">
+<label for="piso">Piso</label>
+<div class="control"><input type="number" name="piso" id="piso" min="-5" max="99" step="1">
+</div><small>Use negativos para sótanos</small>
+</div>
+<div class="campo">
+<label for="tipo">Tipo</label>
+<div class="control"><select name="tipo" id="tipo" required data-defecto="HABITACION"><option value="HABITACION">Habitación</option><option value="DEPARTAMENTO">Departamento</option><option value="CASA">Casa</option><option value="LOCAL">Local</option><option value="ESTACIONAMIENTO">Estacionamiento</option><option value="DEPOSITO">Depósito</option></select>
+</div>
+</div>
+<div class="campo">
+<label for="estado">Estado registrado</label>
+<div class="control"><select name="estado" id="estado" required data-defecto="DESOCUPADA"><option value="DESOCUPADA">Libre</option><option value="OCUPADA">Ocupada</option><option value="EN_REMODELACION">Mantenimiento</option></select>
+</div><small>Los residentes vigentes también cuentan para la ocupación.</small>
+</div>
+<div class="campo">
+<label for="precio">Precio (S/)</label>
+<div class="control"><input type="number" name="precio" id="precio" required min="0.01" max="99999999.99" step="0.01">
+</div>
+</div>
+<div class="campo">
+<label for="estadoLimpieza">Limpieza</label>
+<div class="control"><select name="estadoLimpieza" id="estadoLimpieza" required data-defecto="2" data-numero><option value="1">Limpio</option><option value="2">Sucio</option></select>
+</div>
+</div>
+<div class="campo">
+<label for="capacidad">Capacidad (personas)</label>
+<div class="control"><input type="number" name="capacidad" id="capacidad" min="1" max="999" step="1">
+</div>
+</div>
+<div class="campo">
+<label for="descripcion">Descripción y características</label>
+<div class="control"><textarea name="descripcion" id="descripcion" maxlength="500"></textarea>
+</div>
+</div>
+<div class="campo">
+<label for="areaM2">Área (m²)</label>
+<div class="control"><input type="number" name="areaM2" id="areaM2" required min="0.01" max="99999" step="0.01">
+</div>
+</div>
+<div class="campo">
+<label for="alicuota">Alícuota (%)</label>
+<div class="control"><input type="number" name="alicuota" id="alicuota" min="0.0001" max="100" step="0.0001">
+</div><small>Déjela vacía y el sistema la calcula según los m²: reparte el 100 % entre todas las unidades del condominio en proporción a su área. O escríbala a mano si su reglamento usa otros porcentajes.</small>
+</div>
+<div class="campo"><label for="proyectada">Proyectada / reservada</label><select name="proyectada" id="proyectada" data-bool data-defecto="false"><option value="false">No</option><option value="true">Sí</option></select></div></div><p data-error role="alert"></p>
+<div class="botones"><button type="button" data-cerrar>Cancelar</button><button type="submit">Guardar</button>
+</div>
+</form>
+</dialog>
+</main>
+</body>
+</html>

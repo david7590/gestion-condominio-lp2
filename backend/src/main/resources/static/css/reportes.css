@@ -1,0 +1,5 @@
+/* Reportes: filtros operativos y acento del mapa de gastos al final. */
+body[data-pagina="reportes"] .analitica { --analitica-acento:#7c3aed; }
+body[data-pagina="reportes"] main>section:not(.analitica) { margin-top:1rem; }
+body[data-pagina="reportes"] #pendientes button { white-space:nowrap; }
+body[data-pagina="reportes"] .resumen { color:var(--muted); font-size:.85rem; }

@@ -1,0 +1,262 @@
+{
+  "motor": "Newman 6.2.1",
+  "base": "http://localhost:18083",
+  "schema": "habitadax_entrega_20261130215647",
+  "peticiones": 20,
+  "aserciones": 38,
+  "fallidas": 0,
+  "totalFallos": 0,
+  "rows": [
+    {
+      "caso": "Protección de rutas",
+      "metodo": "GET",
+      "ruta": "/api/unidades",
+      "http": 401,
+      "ms": 60,
+      "aprobadas": 2,
+      "fallidas": 0
+    },
+    {
+      "caso": "Iniciar sesión anónima",
+      "metodo": "GET",
+      "ruta": "/api/acceso/sesion",
+      "http": 200,
+      "ms": 11,
+      "aprobadas": 1,
+      "fallidas": 0
+    },
+    {
+      "caso": "Autenticar administrador demo",
+      "metodo": "POST",
+      "ruta": "/api/acceso/login",
+      "http": 200,
+      "ms": 520,
+      "aprobadas": 2,
+      "fallidas": 0
+    },
+    {
+      "caso": "Actualizar CSRF autenticado",
+      "metodo": "GET",
+      "ruta": "/api/acceso/sesion",
+      "http": 200,
+      "ms": 16,
+      "aprobadas": 2,
+      "fallidas": 0
+    },
+    {
+      "caso": "Crear persona ficticia",
+      "metodo": "POST",
+      "ruta": "/api/personas",
+      "http": 201,
+      "ms": 143,
+      "aprobadas": 2,
+      "fallidas": 0
+    },
+    {
+      "caso": "Consultar persona",
+      "metodo": "GET",
+      "ruta": "/api/personas/6",
+      "http": 200,
+      "ms": 32,
+      "aprobadas": 2,
+      "fallidas": 0
+    },
+    {
+      "caso": "Actualizar teléfono",
+      "metodo": "PUT",
+      "ruta": "/api/personas/6",
+      "http": 200,
+      "ms": 53,
+      "aprobadas": 2,
+      "fallidas": 0
+    },
+    {
+      "caso": "Rechazar DNI duplicado",
+      "metodo": "POST",
+      "ruta": "/api/personas",
+      "http": 409,
+      "ms": 33,
+      "aprobadas": 2,
+      "fallidas": 0,
+      "respuesta": {
+        "timestamp": "2026-12-01T02:57:21.719960900Z",
+        "status": 409,
+        "error": "Conflict",
+        "message": "Ya existe una persona con ese documento",
+        "path": "/api/personas",
+        "detalles": null,
+        "mensaje": "Ya existe una persona con ese documento"
+      }
+    },
+    {
+      "caso": "Validar campos obligatorios",
+      "metodo": "POST",
+      "ruta": "/api/personas",
+      "http": 400,
+      "ms": 26,
+      "aprobadas": 3,
+      "fallidas": 0,
+      "respuesta": {
+        "timestamp": "2026-12-01T02:57:21.807427100Z",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Hay datos que no cumplen las validaciones",
+        "path": "/api/personas",
+        "detalles": {
+          "nroDocumento": "N.º de documento es obligatorio",
+          "nombres": "Nombres es obligatorio",
+          "apellidos": "Apellidos es obligatorio"
+        },
+        "mensaje": "Hay datos que no cumplen las validaciones"
+      }
+    },
+    {
+      "caso": "Eliminar persona ficticia",
+      "metodo": "DELETE",
+      "ruta": "/api/personas/6",
+      "http": 204,
+      "ms": 69,
+      "aprobadas": 1,
+      "fallidas": 0
+    },
+    {
+      "caso": "Consultar persona eliminada",
+      "metodo": "GET",
+      "ruta": "/api/personas/6",
+      "http": 404,
+      "ms": 19,
+      "aprobadas": 2,
+      "fallidas": 0,
+      "respuesta": {
+        "timestamp": "2026-12-01T02:57:22.068980300Z",
+        "status": 404,
+        "error": "Not Found",
+        "message": "Persona con id 6 no existe",
+        "path": "/api/personas/6",
+        "detalles": null,
+        "mensaje": "Persona con id 6 no existe"
+      }
+    },
+    {
+      "caso": "Consultar morosidad inicial",
+      "metodo": "GET",
+      "ruta": "/api/recibos/morosos",
+      "http": 200,
+      "ms": 48,
+      "aprobadas": 2,
+      "fallidas": 0
+    },
+    {
+      "caso": "Rechazar importe inferior a la cuota",
+      "metodo": "POST",
+      "ruta": "/api/pagos",
+      "http": 400,
+      "ms": 127,
+      "aprobadas": 2,
+      "fallidas": 0,
+      "respuesta": {
+        "timestamp": "2026-12-01T02:57:22.398125500Z",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "El monto debe coincidir con el total de la cuota: S/ 100.00",
+        "path": "/api/pagos",
+        "detalles": null,
+        "mensaje": "El monto debe coincidir con el total de la cuota: S/ 100.00"
+      }
+    },
+    {
+      "caso": "Registrar el pago exacto",
+      "metodo": "POST",
+      "ruta": "/api/pagos",
+      "http": 201,
+      "ms": 132,
+      "aprobadas": 2,
+      "fallidas": 0
+    },
+    {
+      "caso": "Impedir un segundo pago de la cuota",
+      "metodo": "POST",
+      "ruta": "/api/pagos",
+      "http": 409,
+      "ms": 30,
+      "aprobadas": 2,
+      "fallidas": 0,
+      "respuesta": {
+        "timestamp": "2026-12-01T02:57:22.726412100Z",
+        "status": 409,
+        "error": "Conflict",
+        "message": "La cuota ya está pagada o cancelada",
+        "path": "/api/pagos",
+        "detalles": null,
+        "mensaje": "La cuota ya está pagada o cancelada"
+      }
+    },
+    {
+      "caso": "Consultar morosidad tras el pago",
+      "metodo": "GET",
+      "ruta": "/api/recibos/morosos",
+      "http": 200,
+      "ms": 15,
+      "aprobadas": 2,
+      "fallidas": 0
+    },
+    {
+      "caso": "Consultar DNI con proveedor simulado",
+      "metodo": "GET",
+      "ruta": "/api/personas/dni/71000001",
+      "http": 200,
+      "ms": 184,
+      "aprobadas": 2,
+      "fallidas": 0
+    },
+    {
+      "caso": "Propagar DNI no encontrado",
+      "metodo": "GET",
+      "ruta": "/api/personas/dni/71000002",
+      "http": 404,
+      "ms": 23,
+      "aprobadas": 2,
+      "fallidas": 0,
+      "respuesta": {
+        "timestamp": "2026-12-01T02:57:23.218555400Z",
+        "status": 404,
+        "error": "Not Found",
+        "message": "DNI no encontrado en la API de personas",
+        "path": "/api/personas/dni/71000002",
+        "detalles": null,
+        "mensaje": "DNI no encontrado en la API de personas"
+      }
+    },
+    {
+      "caso": "Consultar contrato Swagger",
+      "metodo": "GET",
+      "ruta": "/v3/api-docs",
+      "http": 200,
+      "ms": 3125,
+      "aprobadas": 2,
+      "fallidas": 0
+    },
+    {
+      "caso": "Cerrar sesión",
+      "metodo": "POST",
+      "ruta": "/api/acceso/salir",
+      "http": 204,
+      "ms": 11,
+      "aprobadas": 1,
+      "fallidas": 0
+    }
+  ],
+  "verificacionAdicional": {
+    "caso": "Proveedor desconectado, registro manual disponible",
+    "http": 503,
+    "respuesta": {
+      "timestamp": "2026-12-01T02:57:37.476191900Z",
+      "status": 503,
+      "error": "Service Unavailable",
+      "message": "La consulta de DNI no está disponible. Puedes registrar la ficha manualmente.",
+      "path": "/api/personas/dni/71000001",
+      "detalles": null,
+      "mensaje": "La consulta de DNI no está disponible. Puedes registrar la ficha manualmente."
+    }
+  }
+}

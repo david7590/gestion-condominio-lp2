@@ -1,0 +1,37 @@
+package condominio.controllers;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+import condominio.dto.*;
+import condominio.mappers.ModelosApi;
+import condominio.entities.UnidadPersona;
+import condominio.services.UnidadPersonaService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+/** Módulo 2 · Propietarios, inquilinos y familiares de cada unidad. CRUD estándar heredado de {@link CrudController}. */
+@Tag(name = "UnidadPersona")
+@RestController
+@RequestMapping("/api/unidad-personas")
+public class UnidadPersonaController extends CrudController<UnidadPersona, UnidadPersonaRequest, UnidadPersonaResponse> {
+    private final UnidadPersonaService vinculos;
+
+    public UnidadPersonaController(UnidadPersonaService service) {
+        super(service, ModelosApi::modelo, ModelosApi::respuesta);
+        this.vinculos = service;
+    }
+
+    @Operation(summary = "Registrar o ejecutar · asignar")
+    @PostMapping("/asignar")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ResponseEntity<UnidadPersonaResponse> asignar(@Valid @RequestBody UnidadPersonaRequest vinculo) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(ModelosApi.respuesta(vinculos.asignarLibre(ModelosApi.modelo(vinculo))));
+    }
+}

@@ -1,0 +1,3 @@
+/* Acento del gráfico y énfasis en la columna que identifica los registros de este módulo. */
+body[data-pagina="condominio"] .analitica { --analitica-acento:#059669; }
+body[data-pagina="condominio"] [data-celda="nombre"] { font-weight:650; color:#1e3a5f; }

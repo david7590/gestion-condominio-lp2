@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iniciar sesión · HabitadEX</title>
+<link rel="stylesheet" href="/css/global.css">
+<link rel="stylesheet" href="/css/index.css">
+<script defer src="/js/navbar.js"></script>
+<script defer src="/js/index.js"></script>
+</head>
+<body data-pagina="index">
+<main class="entrada">
+    <!-- Presentación de HabitadEX a partir de la referencia visual. -->
+    <section class="lado-presentacion" aria-labelledby="tituloPresentacion">
+        <div>
+            <header class="presentacion-titulo">
+                <h2 id="tituloPresentacion">Todo tu condominio en un solo lugar</h2>
+                <p>Gestión, comunicación y control en HabitadEX.</p>
+            </header>
+            <ul class="prestaciones">
+                <li><span class="prestacion-icono naranja" aria-hidden="true">💬</span><div><strong>Comunicación Directa</strong><p>Avisos por WhatsApp, alertas en vivo y bitácora.</p></div></li>
+                <li><span class="prestacion-icono rosa" aria-hidden="true">📈</span><div><strong>Reportes y Analítica</strong><p>Finanzas, morosidad por torre y estados de cuenta.</p></div></li>
+                <li><span class="prestacion-icono cian" aria-hidden="true">🏢</span><div><strong>Multi-Condominio y Amenidades</strong><p>Plano de torres, limpieza y áreas comunes.</p></div></li>
+                <li><span class="prestacion-icono ambar" aria-hidden="true">🛠</span><div><strong>Incidencias y Soporte</strong><p>Seguimiento de mantenimiento y auditoría.</p></div></li>
+            </ul>
+        </div>
+        <div class="informacion-acceso">
+            <section><h3>🕒 Horario de Atención</h3><p>Lunes a viernes de 8 a. m. a 6 p. m.<br>Sábados de 9 a. m. a 1 p. m.</p></section>
+            <section><h3>📍 Oficinas Centrales</h3><p>Av. El Golf, Centro Empresarial<br>Torre Corporativa, piso 4 · Trujillo, Perú</p></section>
+        </div>
+    </section>
+
+    <section class="lado-acceso" aria-labelledby="tituloAcceso">
+        <div class="marca-acceso">
+            <svg width="68" height="50" viewBox="0 0 80 56" aria-hidden="true">
+                <rect x="10" y="18" width="16" height="32" rx="3" fill="#0284c7"/>
+                <rect x="30" y="8" width="20" height="42" rx="3" fill="#0f2c44"/>
+                <rect x="54" y="22" width="16" height="28" rx="3" fill="#d97706"/>
+                <circle cx="40" cy="24" r="4" fill="#eab308"/>
+                <path d="M8 50H72" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <strong>Habitad<span>EX</span></strong>
+            <small>Plataforma de Gestión Residencial</small>
+        </div>
+        <div class="panel acceso">
+            <h1 id="tituloAcceso">Iniciar sesión</h1><p class="subtitulo">Ingresa tus credenciales de acceso para continuar</p>
+            <form id="login" novalidate>
+                <label for="correoLogin">Correo electrónico</label>
+                <div class="entrada-campo"><span aria-hidden="true">✉</span><input id="correoLogin" name="correo" type="email" required maxlength="190" autocomplete="username"></div>
+                <label for="claveLogin">Contraseña</label>
+                <div class="entrada-campo"><span aria-hidden="true">▣</span><input id="claveLogin" name="clave" type="password" required maxlength="128" autocomplete="current-password"><button id="verClave" class="ver-clave" type="button" aria-label="Mostrar contraseña" aria-controls="claveLogin"><span class="ojo" aria-hidden="true"></span></button></div>
+                <a class="recuperar" href="#recuperarClave">Olvidé mi contraseña</a>
+                <button class="ingresar" type="submit">Iniciar sesión</button>
+                <p id="mensaje" class="mensaje-acceso" role="status"></p>
+            </form>
+            <p class="registro-enlace">¿Necesitas una cuenta? <button id="abrirRegistro" type="button">Regístrate</button></p>
+        </div>
+    </section>
+</main>
+<dialog id="recuperarClave" aria-labelledby="tituloRecuperar">
+    <h2 id="tituloRecuperar">Recuperar contraseña</h2>
+    <p>Contacta a la administración del condominio e indica el correo de tu cuenta para que pueda restablecer tu acceso.</p>
+    <form method="dialog"><button>Cerrar</button></form>
+</dialog>
+<dialog id="registro" aria-labelledby="tituloRegistro">
+<form id="alta" novalidate>
+<h2 id="tituloRegistro">Crear cuenta</h2>
+<label><input type="checkbox" id="inicial"> Configurar el primer administrador</label>
+<fieldset id="personales" class="campos">
+<label>Nombres<input name="nombre" maxlength="80" required>
+</label>
+<label>Apellidos<input name="apellidos" maxlength="80" required>
+</label>
+<label>Tipo de documento<select name="tipoDocumento" required></select>
+</label>
+<label>Número de documento<input name="nroDocumento" maxlength="15" required>
+</label>
+<label>Teléfono<input name="telefono" pattern="[0-9]{7,9}">
+</label>
+</fieldset>
+<div class="campos">
+<label>Correo<input name="correo" type="email" required maxlength="190">
+</label>
+<label>Contraseña<input name="clave" type="password" required minlength="12" maxlength="128">
+</label>
+<label id="codigo" hidden>Código inicial<input name="codigo" type="password" required maxlength="128" disabled>
+</label>
+</div>
+<p data-error role="alert"></p>
+<div class="botones"><button type="button" id="cerrarRegistro">Cancelar</button><button>Registrar</button>
+</div>
+</form>
+</dialog>
+</body>
+</html>

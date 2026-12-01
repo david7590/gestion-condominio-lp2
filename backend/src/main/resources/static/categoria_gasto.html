@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Categorías de gasto · HabitadEX</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.css">
+<script defer src="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.js"></script>
+<script defer src="/js/tabla-mdc.js"></script>
+<link rel="stylesheet" href="/css/global.css">
+<link rel="stylesheet" href="/css/categoria_gasto.css">
+<script defer src="/js/navbar.js"></script>
+<script defer src="/js/ambito.js"></script>
+<script defer src="/js/analitica.js"></script>
+<script defer src="/js/categoria_gasto.js"></script>
+</head>
+<body data-pagina="categoria_gasto">
+<aside id="navbar" aria-label="Navegación principal">
+</aside>
+<main>
+<h1>Categorías de gasto</h1>
+<p id="mensaje" role="status"></p>
+<section class="filtros" aria-label="Filtros">
+<label>Buscar <input id="buscar" type="search" placeholder="Buscar en la tabla">
+</label>
+<label>Estado <select id="filtro"><option value="">Todos</option></select>
+</label><button id="nuevo" type="button" hidden>Nuevo registro</button>
+</section>
+<section class="panel tabla mdc-data-table mdc-data-table--sticky-header"><div class="mdc-data-table__table-container"><table class="mdc-data-table__table" aria-label="Registros">
+<thead>
+<tr><th scope="col" data-columna="nombre">Nombre</th><th scope="col" data-columna="descripcion">Descripción</th><th scope="col" data-columna="activa">¿Activa?</th><th scope="col" data-acciones>Acciones</th>
+</tr>
+</thead>
+<tbody id="filas">
+</tbody>
+</table></div><p id="vacio" hidden>Sin resultados.</p>
+</section>
+<template id="fila">
+<tr><td data-celda="nombre"></td><td data-celda="descripcion"></td><td data-celda="activa"></td><td data-acciones><button type="button" data-editar hidden>Editar</button><button type="button" data-eliminar hidden>Eliminar</button></td>
+</tr>
+</template>
+<dialog id="editor" aria-labelledby="tituloEditor">
+<form id="formulario">
+<h2 id="tituloEditor">Categorías de gasto</h2>
+<div class="campos">
+<div class="campo">
+<label for="nombre">Nombre</label>
+<div class="control"><input type="text" name="nombre" id="nombre" required maxlength="60">
+</div>
+</div>
+<div class="campo">
+<label for="descripcion">Descripción</label>
+<div class="control"><textarea name="descripcion" id="descripcion" maxlength="200"></textarea>
+</div>
+</div>
+<div class="campo">
+<label for="activa">¿Activa?</label>
+<div class="control"><select name="activa" id="activa" required data-defecto="true" data-bool><option value="true">Sí</option><option value="false">No</option></select>
+</div><small>Las inactivas no aparecen al registrar gastos.</small>
+</div>
+</div><p data-error role="alert"></p>
+<div class="botones"><button type="button" data-cerrar>Cancelar</button><button type="submit">Guardar</button>
+</div>
+</form>
+</dialog>
+</main>
+</body>
+</html>

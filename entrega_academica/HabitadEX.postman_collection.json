@@ -1,0 +1,599 @@
+{
+  "info": {
+    "name": "HabitadEX | Verificación académica",
+    "description": "Ejecutar solo contra el esquema ficticio recién cargado. Las solicitudes registran un pago. La carpeta de consulta DNI usa un proveedor simulado durante esta ejecución. El API real requiere sus datos de conexión.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:18083"
+    },
+    {
+      "key": "correoDemo",
+      "value": "admin@example.test"
+    },
+    {
+      "key": "claveDemo",
+      "value": ""
+    },
+    {
+      "key": "csrf",
+      "value": ""
+    },
+    {
+      "key": "personaId",
+      "value": ""
+    },
+    {
+      "key": "dniNuevo",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Protección de rutas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/unidades"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });",
+              "pm.test(\"ErrorResponse completo\", function () { pm.expect(pm.response.json()).to.include.keys(\"timestamp\",\"status\",\"error\",\"message\",\"path\"); pm.expect(pm.response.json().status).to.eql(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Iniciar sesión anónima",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/acceso/sesion"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().csrf);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Autenticar administrador demo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/acceso/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"correo\": \"{{correoDemo}}\",\n  \"clave\": \"{{claveDemo}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Rol ADMIN\", function () { pm.expect(pm.response.json().rol).to.eql(\"ADMIN\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Actualizar CSRF autenticado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/acceso/sesion"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().csrf);",
+              "pm.test(\"Sesión autenticada\", function () { pm.expect(pm.response.json().autenticado).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crear persona ficticia",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/personas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoDocumento\": \"DNI\",\n  \"nroDocumento\": \"{{dniNuevo}}\",\n  \"nombres\": \"Alicia\",\n  \"apellidos\": \"Rivera\",\n  \"telefono\": \"900000008\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "pm.test(\"Registro y cabecera Location\", function () { pm.expect(pm.response.json().id).to.be.a(\"number\"); pm.expect(pm.response.headers.get(\"Location\")).to.match(/\\/api\\/personas\\/[0-9]+$/); });",
+              "pm.collectionVariables.set(\"personaId\",pm.response.json().id);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"dniNuevo\",\"8\"+String(Date.now()).slice(-7));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar persona",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/personas/{{personaId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Coincide el DNI de prueba\", function () { pm.expect(pm.response.json().nroDocumento).to.eql(pm.collectionVariables.get(\"dniNuevo\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Actualizar teléfono",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/personas/{{personaId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoDocumento\": \"DNI\",\n  \"nroDocumento\": \"{{dniNuevo}}\",\n  \"nombres\": \"Alicia\",\n  \"apellidos\": \"Rivera\",\n  \"telefono\": \"900000009\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Teléfono actualizado\", function () { pm.expect(pm.response.json().telefono).to.eql(\"900000009\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rechazar DNI duplicado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/personas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoDocumento\": \"DNI\",\n  \"nroDocumento\": \"{{dniNuevo}}\",\n  \"nombres\": \"Alicia\",\n  \"apellidos\": \"Rivera\",\n  \"telefono\": \"900000008\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });",
+              "pm.test(\"ErrorResponse completo\", function () { pm.expect(pm.response.json()).to.include.keys(\"timestamp\",\"status\",\"error\",\"message\",\"path\"); pm.expect(pm.response.json().status).to.eql(409); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validar campos obligatorios",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/personas",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"ErrorResponse completo\", function () { pm.expect(pm.response.json()).to.include.keys(\"timestamp\",\"status\",\"error\",\"message\",\"path\"); pm.expect(pm.response.json().status).to.eql(400); });",
+              "pm.test(\"Detalle de nombres y documento\", function () { pm.expect(pm.response.json().detalles).to.include.keys(\"nombres\",\"nroDocumento\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eliminar persona ficticia",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/personas/{{personaId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar persona eliminada",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/personas/{{personaId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+              "pm.test(\"ErrorResponse completo\", function () { pm.expect(pm.response.json()).to.include.keys(\"timestamp\",\"status\",\"error\",\"message\",\"path\"); pm.expect(pm.response.json().status).to.eql(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar morosidad inicial",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/recibos/morosos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Unidad 105 figura morosa\", function () { pm.expect(pm.response.json().map(u=>u.id)).to.include(5); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rechazar importe inferior a la cuota",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/pagos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recibo\": {\n    \"id\": 5\n  },\n  \"monto\": 99,\n  \"metodoPago\": \"EFECTIVO\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"ErrorResponse completo\", function () { pm.expect(pm.response.json()).to.include.keys(\"timestamp\",\"status\",\"error\",\"message\",\"path\"); pm.expect(pm.response.json().status).to.eql(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registrar el pago exacto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/pagos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recibo\": {\n    \"id\": 5\n  },\n  \"monto\": 100,\n  \"metodoPago\": \"EFECTIVO\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "pm.test(\"Pago validado y saldo cero\", function () { const p=pm.response.json(); pm.expect(p.estado).to.eql(\"VALIDADO\"); pm.expect(p.recibo.saldo).to.eql(0); pm.expect(p.recibo.fechaPago).to.be.a(\"string\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Impedir un segundo pago de la cuota",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/pagos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recibo\": {\n    \"id\": 5\n  },\n  \"monto\": 100,\n  \"metodoPago\": \"EFECTIVO\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });",
+              "pm.test(\"ErrorResponse completo\", function () { pm.expect(pm.response.json()).to.include.keys(\"timestamp\",\"status\",\"error\",\"message\",\"path\"); pm.expect(pm.response.json().status).to.eql(409); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar morosidad tras el pago",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/recibos/morosos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Unidad 105 sale del reporte\", function () { pm.expect(pm.response.json().map(u=>u.id)).to.not.include(5); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar DNI con proveedor simulado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/personas/dni/71000001"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"DTO del proveedor simulado\", function () { pm.expect(pm.response.json()).to.include({dni:\"71000001\",nombres:\"Ana\",apellidos:\"Rivera\"}); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Propagar DNI no encontrado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/personas/dni/71000002"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+              "pm.test(\"ErrorResponse completo\", function () { pm.expect(pm.response.json()).to.include.keys(\"timestamp\",\"status\",\"error\",\"message\",\"path\"); pm.expect(pm.response.json().status).to.eql(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar contrato Swagger",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/v3/api-docs"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Incluye pagos y consulta externa\", function () { pm.expect(pm.response.json().paths).to.include.keys(\"/api/pagos\",\"/api/personas/dni/{dni}\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cerrar sesión",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/acceso/salir"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

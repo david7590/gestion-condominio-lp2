@@ -1,0 +1,3 @@
+/* Acento del gráfico y énfasis en la columna que identifica los registros de este módulo. */
+body[data-pagina="empleado"] .analitica { --analitica-acento:#0369a1; }
+body[data-pagina="empleado"] [data-celda="cargo"] { font-weight:650; color:#1e3a5f; }

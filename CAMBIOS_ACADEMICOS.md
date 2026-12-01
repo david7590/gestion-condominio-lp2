@@ -1,0 +1,188 @@
+# Inventario de la refactorización académica de HabitadEX
+
+Las rutas son relativas a la raíz del proyecto. Los archivos trasladados incluyen las actualizaciones de paquete e importaciones correspondientes.
+
+## Archivos creados
+
+- `backend/database/11_evaluacion_academica.sql`
+- `backend/src/main/java/condominio/controllers/ConsultaDniController.java`
+- `backend/src/main/java/condominio/controllers/MorosidadController.java`
+- `backend/src/main/java/condominio/dto/AccesoDto.java`
+- `backend/src/main/java/condominio/dto/AreaComunRequest.java`
+- `backend/src/main/java/condominio/dto/AreaComunResponse.java`
+- `backend/src/main/java/condominio/dto/BitacoraDto.java`
+- `backend/src/main/java/condominio/dto/BloqueRequest.java`
+- `backend/src/main/java/condominio/dto/BloqueResponse.java`
+- `backend/src/main/java/condominio/dto/CategoriaGastoRequest.java`
+- `backend/src/main/java/condominio/dto/CategoriaGastoResponse.java`
+- `backend/src/main/java/condominio/dto/CondominioRequest.java`
+- `backend/src/main/java/condominio/dto/CondominioResponse.java`
+- `backend/src/main/java/condominio/dto/ConfiguracionDto.java`
+- `backend/src/main/java/condominio/dto/CorreoDto.java`
+- `backend/src/main/java/condominio/dto/EmpleadoRequest.java`
+- `backend/src/main/java/condominio/dto/EmpleadoResponse.java`
+- `backend/src/main/java/condominio/dto/ErrorResponse.java`
+- `backend/src/main/java/condominio/dto/EstadoCuentaResponse.java`
+- `backend/src/main/java/condominio/dto/GastoRequest.java`
+- `backend/src/main/java/condominio/dto/GastoResponse.java`
+- `backend/src/main/java/condominio/dto/IncidenciaRequest.java`
+- `backend/src/main/java/condominio/dto/IncidenciaResponse.java`
+- `backend/src/main/java/condominio/dto/LimpiezaDto.java`
+- `backend/src/main/java/condominio/dto/LoginResponse.java`
+- `backend/src/main/java/condominio/dto/MorasActualizadasResponse.java`
+- `backend/src/main/java/condominio/dto/OcupacionDto.java`
+- `backend/src/main/java/condominio/dto/PagoAccionDto.java`
+- `backend/src/main/java/condominio/dto/PagoRequest.java`
+- `backend/src/main/java/condominio/dto/PagoResponse.java`
+- `backend/src/main/java/condominio/dto/PeriodoRequest.java`
+- `backend/src/main/java/condominio/dto/PeriodoResponse.java`
+- `backend/src/main/java/condominio/dto/PersonaDniResponse.java`
+- `backend/src/main/java/condominio/dto/PersonaRequest.java`
+- `backend/src/main/java/condominio/dto/PersonaResponse.java`
+- `backend/src/main/java/condominio/dto/PropietarioDto.java`
+- `backend/src/main/java/condominio/dto/ProveedorRequest.java`
+- `backend/src/main/java/condominio/dto/ProveedorResponse.java`
+- `backend/src/main/java/condominio/dto/ReciboDetalleResponse.java`
+- `backend/src/main/java/condominio/dto/ReciboResponse.java`
+- `backend/src/main/java/condominio/dto/ReferenciaRequest.java`
+- `backend/src/main/java/condominio/dto/RegistroResponse.java`
+- `backend/src/main/java/condominio/dto/RepartoResponse.java`
+- `backend/src/main/java/condominio/dto/SesionDto.java`
+- `backend/src/main/java/condominio/dto/SesionResponse.java`
+- `backend/src/main/java/condominio/dto/SmtpDto.java`
+- `backend/src/main/java/condominio/dto/TipoDocumentoDto.java`
+- `backend/src/main/java/condominio/dto/UnidadPersonaRequest.java`
+- `backend/src/main/java/condominio/dto/UnidadPersonaResponse.java`
+- `backend/src/main/java/condominio/dto/UnidadRequest.java`
+- `backend/src/main/java/condominio/dto/UnidadResponse.java`
+- `backend/src/main/java/condominio/entities/Usuario.java`
+- `backend/src/main/java/condominio/mappers/ModelosApi.java`
+- `backend/src/main/java/condominio/repositories/BitacoraRepository.java`
+- `backend/src/main/java/condominio/repositories/ConfiguracionRepository.java`
+- `backend/src/main/java/condominio/repositories/CorreoRepository.java`
+- `backend/src/main/java/condominio/repositories/CuentaJdbcRepository.java`
+- `backend/src/main/java/condominio/repositories/EmisionRepository.java`
+- `backend/src/main/java/condominio/repositories/OcupacionRepository.java`
+- `backend/src/main/java/condominio/repositories/PersonaJdbcRepository.java`
+- `backend/src/main/java/condominio/repositories/PropietarioRepository.java`
+- `backend/src/main/java/condominio/repositories/TipoDocumentoRepository.java`
+- `backend/src/main/java/condominio/repositories/UsuarioRepository.java`
+- `backend/src/main/java/condominio/services/ConfiguracionService.java`
+- `backend/src/main/java/condominio/services/ConsultaDniService.java`
+- `backend/src/main/java/condominio/services/CorreoService.java`
+- `backend/src/main/java/condominio/services/MorosidadService.java`
+- `backend/src/main/java/condominio/services/PropietarioService.java`
+- `backend/src/main/java/condominio/services/RespaldoService.java`
+- `backend/src/main/java/condominio/services/SesionService.java`
+- `backend/src/test/java/condominio/PagoExactoTest.java`
+- `database.sql`
+- `CAMBIOS_ACADEMICOS.md`
+
+## Archivos modificados en su ubicación original
+
+- `README.md`
+- `backend/src/main/java/condominio/config/AuditoriaCambios.java`
+- `backend/src/main/java/condominio/config/CambiosEnVivo.java`
+- `backend/src/main/java/condominio/config/FiltroAcceso.java`
+- `backend/src/main/java/condominio/config/LimpiezaInicial.java`
+- `backend/src/main/java/condominio/config/WebConfig.java`
+- `backend/src/main/resources/application.properties`
+- `backend/src/main/resources/static/js/ambito.js`
+- `backend/src/main/resources/static/js/incidencia.js`
+- `backend/src/main/resources/static/js/navbar.js`
+- `backend/src/main/resources/static/js/pago.js`
+- `backend/src/main/resources/static/js/recibo.js`
+- `backend/src/main/resources/static/js/unidad.js`
+- `backend/src/main/resources/static/pago.html`
+- `backend/src/test/java/condominio/CalculoCobrosTest.java`
+- `backend/src/test/java/condominio/ModeloTest.java`
+- `backend/src/test/java/condominio/VistaPreviaLiquidacionTest.java`
+- `pom.xml`
+
+## Archivos trasladados o renombrados
+
+- `backend/src/main/java/condominio/controller/AccesoController.java` → `backend/src/main/java/condominio/controllers/AccesoController.java`
+- `backend/src/main/java/condominio/controller/AreaComunController.java` → `backend/src/main/java/condominio/controllers/AreaComunController.java`
+- `backend/src/main/java/condominio/controller/BitacoraController.java` → `backend/src/main/java/condominio/controllers/BitacoraController.java`
+- `backend/src/main/java/condominio/controller/BloqueController.java` → `backend/src/main/java/condominio/controllers/BloqueController.java`
+- `backend/src/main/java/condominio/controller/CambiosController.java` → `backend/src/main/java/condominio/controllers/CambiosController.java`
+- `backend/src/main/java/condominio/controller/CategoriaGastoController.java` → `backend/src/main/java/condominio/controllers/CategoriaGastoController.java`
+- `backend/src/main/java/condominio/controller/CondominioController.java` → `backend/src/main/java/condominio/controllers/CondominioController.java`
+- `backend/src/main/java/condominio/controller/ConfiguracionController.java` → `backend/src/main/java/condominio/controllers/ConfiguracionController.java`
+- `backend/src/main/java/condominio/controller/CorreoController.java` → `backend/src/main/java/condominio/controllers/CorreoController.java`
+- `backend/src/main/java/condominio/controller/CrudController.java` → `backend/src/main/java/condominio/controllers/CrudController.java`
+- `backend/src/main/java/condominio/controller/EmpleadoController.java` → `backend/src/main/java/condominio/controllers/EmpleadoController.java`
+- `backend/src/main/java/condominio/controller/GastoController.java` → `backend/src/main/java/condominio/controllers/GastoController.java`
+- `backend/src/main/java/condominio/controller/IncidenciaController.java` → `backend/src/main/java/condominio/controllers/IncidenciaController.java`
+- `backend/src/main/java/condominio/controller/OcupacionController.java` → `backend/src/main/java/condominio/controllers/OcupacionController.java`
+- `backend/src/main/java/condominio/controller/PagoController.java` → `backend/src/main/java/condominio/controllers/PagoController.java`
+- `backend/src/main/java/condominio/controller/PeriodoController.java` → `backend/src/main/java/condominio/controllers/PeriodoController.java`
+- `backend/src/main/java/condominio/controller/PersonaController.java` → `backend/src/main/java/condominio/controllers/PersonaController.java`
+- `backend/src/main/java/condominio/controller/PropietarioController.java` → `backend/src/main/java/condominio/controllers/PropietarioController.java`
+- `backend/src/main/java/condominio/controller/ProveedorController.java` → `backend/src/main/java/condominio/controllers/ProveedorController.java`
+- `backend/src/main/java/condominio/controller/ReciboController.java` → `backend/src/main/java/condominio/controllers/ReciboController.java`
+- `backend/src/main/java/condominio/controller/RespaldoController.java` → `backend/src/main/java/condominio/controllers/RespaldoController.java`
+- `backend/src/main/java/condominio/controller/UnidadController.java` → `backend/src/main/java/condominio/controllers/UnidadController.java`
+- `backend/src/main/java/condominio/controller/UnidadPersonaController.java` → `backend/src/main/java/condominio/controllers/UnidadPersonaController.java`
+- `backend/src/main/java/condominio/exception/ApiExceptionHandler.java` → `backend/src/main/java/condominio/exception/GlobalExceptionHandler.java`
+- `backend/src/main/java/condominio/model/AreaComun.java` → `backend/src/main/java/condominio/entities/AreaComun.java`
+- `backend/src/main/java/condominio/model/Bloque.java` → `backend/src/main/java/condominio/entities/Bloque.java`
+- `backend/src/main/java/condominio/model/CategoriaGasto.java` → `backend/src/main/java/condominio/entities/CategoriaGasto.java`
+- `backend/src/main/java/condominio/model/CodigosEstado.java` → `backend/src/main/java/condominio/entities/CodigosEstado.java`
+- `backend/src/main/java/condominio/model/Condominio.java` → `backend/src/main/java/condominio/entities/Condominio.java`
+- `backend/src/main/java/condominio/model/Empleado.java` → `backend/src/main/java/condominio/entities/Empleado.java`
+- `backend/src/main/java/condominio/model/Entidad.java` → `backend/src/main/java/condominio/entities/Entidad.java`
+- `backend/src/main/java/condominio/model/Gasto.java` → `backend/src/main/java/condominio/entities/Gasto.java`
+- `backend/src/main/java/condominio/model/Incidencia.java` → `backend/src/main/java/condominio/entities/Incidencia.java`
+- `backend/src/main/java/condominio/model/Pago.java` → `backend/src/main/java/condominio/entities/Pago.java`
+- `backend/src/main/java/condominio/model/Periodo.java` → `backend/src/main/java/condominio/entities/Periodo.java`
+- `backend/src/main/java/condominio/model/Persona.java` → `backend/src/main/java/condominio/entities/Residente.java`
+- `backend/src/main/java/condominio/model/Proveedor.java` → `backend/src/main/java/condominio/entities/Proveedor.java`
+- `backend/src/main/java/condominio/model/Recibo.java` → `backend/src/main/java/condominio/entities/Cuota.java`
+- `backend/src/main/java/condominio/model/ReciboDetalle.java` → `backend/src/main/java/condominio/entities/ReciboDetalle.java`
+- `backend/src/main/java/condominio/model/Reglas.java` → `backend/src/main/java/condominio/entities/Reglas.java`
+- `backend/src/main/java/condominio/model/Unidad.java` → `backend/src/main/java/condominio/entities/Departamento.java`
+- `backend/src/main/java/condominio/model/UnidadPersona.java` → `backend/src/main/java/condominio/entities/UnidadPersona.java`
+- `backend/src/main/java/condominio/repository/AreaComunRepository.java` → `backend/src/main/java/condominio/repositories/AreaComunRepository.java`
+- `backend/src/main/java/condominio/repository/BloqueRepository.java` → `backend/src/main/java/condominio/repositories/BloqueRepository.java`
+- `backend/src/main/java/condominio/repository/CategoriaGastoRepository.java` → `backend/src/main/java/condominio/repositories/CategoriaGastoRepository.java`
+- `backend/src/main/java/condominio/repository/CondominioRepository.java` → `backend/src/main/java/condominio/repositories/CondominioRepository.java`
+- `backend/src/main/java/condominio/repository/EmpleadoRepository.java` → `backend/src/main/java/condominio/repositories/EmpleadoRepository.java`
+- `backend/src/main/java/condominio/repository/GastoRepository.java` → `backend/src/main/java/condominio/repositories/GastoRepository.java`
+- `backend/src/main/java/condominio/repository/IncidenciaRepository.java` → `backend/src/main/java/condominio/repositories/IncidenciaRepository.java`
+- `backend/src/main/java/condominio/repository/PagoRepository.java` → `backend/src/main/java/condominio/repositories/PagoRepository.java`
+- `backend/src/main/java/condominio/repository/PeriodoRepository.java` → `backend/src/main/java/condominio/repositories/PeriodoRepository.java`
+- `backend/src/main/java/condominio/repository/PersonaRepository.java` → `backend/src/main/java/condominio/repositories/PersonaRepository.java`
+- `backend/src/main/java/condominio/repository/ProveedorRepository.java` → `backend/src/main/java/condominio/repositories/ProveedorRepository.java`
+- `backend/src/main/java/condominio/repository/ReciboDetalleRepository.java` → `backend/src/main/java/condominio/repositories/ReciboDetalleRepository.java`
+- `backend/src/main/java/condominio/repository/ReciboRepository.java` → `backend/src/main/java/condominio/repositories/ReciboRepository.java`
+- `backend/src/main/java/condominio/repository/UnidadPersonaRepository.java` → `backend/src/main/java/condominio/repositories/UnidadPersonaRepository.java`
+- `backend/src/main/java/condominio/repository/UnidadRepository.java` → `backend/src/main/java/condominio/repositories/UnidadRepository.java`
+- `backend/src/main/java/condominio/service/AccesoService.java` → `backend/src/main/java/condominio/services/AccesoService.java`
+- `backend/src/main/java/condominio/service/AreaComunService.java` → `backend/src/main/java/condominio/services/AreaComunService.java`
+- `backend/src/main/java/condominio/service/BitacoraService.java` → `backend/src/main/java/condominio/services/BitacoraService.java`
+- `backend/src/main/java/condominio/service/BloqueService.java` → `backend/src/main/java/condominio/services/BloqueService.java`
+- `backend/src/main/java/condominio/service/CalculoCobros.java` → `backend/src/main/java/condominio/services/CalculoCobros.java`
+- `backend/src/main/java/condominio/service/CategoriaGastoService.java` → `backend/src/main/java/condominio/services/CategoriaGastoService.java`
+- `backend/src/main/java/condominio/service/Claves.java` → `backend/src/main/java/condominio/services/Claves.java`
+- `backend/src/main/java/condominio/service/CondominioService.java` → `backend/src/main/java/condominio/services/CondominioService.java`
+- `backend/src/main/java/condominio/service/CorreoSmtp.java` → `backend/src/main/java/condominio/services/CorreoSmtp.java`
+- `backend/src/main/java/condominio/service/CrudService.java` → `backend/src/main/java/condominio/services/CrudService.java`
+- `backend/src/main/java/condominio/service/EmisionProgramada.java` → `backend/src/main/java/condominio/services/EmisionProgramada.java`
+- `backend/src/main/java/condominio/service/EmpleadoService.java` → `backend/src/main/java/condominio/services/EmpleadoService.java`
+- `backend/src/main/java/condominio/service/GastoService.java` → `backend/src/main/java/condominio/services/GastoService.java`
+- `backend/src/main/java/condominio/service/IncidenciaService.java` → `backend/src/main/java/condominio/services/IncidenciaService.java`
+- `backend/src/main/java/condominio/service/ModuloAcceso.java` → `backend/src/main/java/condominio/services/ModuloAcceso.java`
+- `backend/src/main/java/condominio/service/OcupacionService.java` → `backend/src/main/java/condominio/services/OcupacionService.java`
+- `backend/src/main/java/condominio/service/PagoService.java` → `backend/src/main/java/condominio/services/PagoService.java`
+- `backend/src/main/java/condominio/service/PeriodoService.java` → `backend/src/main/java/condominio/services/PeriodoService.java`
+- `backend/src/main/java/condominio/service/PersonaService.java` → `backend/src/main/java/condominio/services/PersonaService.java`
+- `backend/src/main/java/condominio/service/ProveedorService.java` → `backend/src/main/java/condominio/services/ProveedorService.java`
+- `backend/src/main/java/condominio/service/ReciboService.java` → `backend/src/main/java/condominio/services/ReciboService.java`
+- `backend/src/main/java/condominio/service/TipoDocumentoService.java` → `backend/src/main/java/condominio/services/TipoDocumentoService.java`
+- `backend/src/main/java/condominio/service/UnidadPersonaService.java` → `backend/src/main/java/condominio/services/UnidadPersonaService.java`
+- `backend/src/main/java/condominio/service/UnidadService.java` → `backend/src/main/java/condominio/services/UnidadService.java`
+
+## Publicación
+
+La versión pública se preparó a partir de la copia de trabajo y conserva el esquema reproducible y los materiales académicos. Se excluyeron los scripts históricos con datos de cuentas locales, el inicializador de cuentas automáticas y las credenciales demo fijas.

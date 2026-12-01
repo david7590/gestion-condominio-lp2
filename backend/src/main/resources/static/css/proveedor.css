@@ -1,0 +1,3 @@
+/* Acento del gráfico y énfasis en la columna que identifica los registros de este módulo. */
+body[data-pagina="proveedor"] .analitica { --analitica-acento:#7c3aed; }
+body[data-pagina="proveedor"] [data-celda="razonSocial"] { font-weight:650; color:#1e3a5f; }

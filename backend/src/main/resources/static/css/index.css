@@ -1,0 +1,50 @@
+/* La portada usa la proporción y la paleta del prototipo de HabitadEX. */
+body[data-pagina=index] { background:white; color:#0f2c44; }
+.entrada { display:grid; grid-template-columns:44% minmax(0,1fr); min-height:100svh; padding:0; }
+.lado-presentacion { display:flex; flex-direction:column; justify-content:center; gap:24px; padding:42px clamp(22px,3.4vw,54px); background:linear-gradient(165deg,#a8c4d1,#96b7c6 55%,#88acc0); }
+.presentacion-titulo { text-align:center; margin-bottom:23px; }
+.presentacion-titulo h2 { font-size:clamp(1.2rem,2vw,1.56rem); margin:0 0 .4rem; letter-spacing:-.025em; }
+.presentacion-titulo p { margin:0; color:#2c4a63; font-size:.85rem; }
+
+/* Las prestaciones y los datos de atención conservan la jerarquía del panel izquierdo. */
+.prestaciones { display:grid; gap:13px; margin:0 auto; padding:0; list-style:none; max-width:440px; }
+.prestaciones li { display:flex; align-items:center; gap:15px; border-radius:16px; padding:14px 18px; background:#fffffff0; box-shadow:0 8px 20px #0f2c4414; }
+.prestaciones p,.informacion-acceso p { margin:.2rem 0 0; color:#475569; font-size:.78rem; line-height:1.45; }
+.prestacion-icono { width:42px; height:42px; display:grid; place-items:center; border-radius:50%; flex:none; }
+.prestacion-icono.naranja { background:#ffedd5; }.prestacion-icono.rosa { background:#ffe4e6; }
+.prestacion-icono.cian { background:#e0f2fe; }.prestacion-icono.ambar { background:#fef3c7; }
+.informacion-acceso { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:480px; width:100%; margin:0 auto; }
+.informacion-acceso section { background:#fffffff0; border-radius:16px; text-align:center; padding:14px; }
+.informacion-acceso h3 { margin:0; font-size:.73rem; text-transform:uppercase; }
+
+/* Isotipo y formulario accesible con campos sin borde y foco visible. */
+.lado-acceso { display:grid; align-content:center; justify-items:center; gap:23px; padding:32px 24px; }
+.marca-acceso { display:grid; justify-items:center; gap:2px; text-align:center; }
+.marca-acceso strong { font-size:1.9rem; letter-spacing:-.045em; }
+.marca-acceso strong span { color:#d97706; }
+.marca-acceso small { color:#64748b; letter-spacing:.12em; font-size:.67rem; font-weight:720; text-transform:uppercase; }
+.acceso { width:min(100%,430px); border:1px solid #e9eef5; border-top:4px solid #d97706; border-radius:20px; box-shadow:0 20px 50px #0f172a18; padding:clamp(20px,3vw,34px); }
+.acceso h1 { margin:0 0 4px; font-size:1.65rem; }
+.acceso .subtitulo { color:#52627b; font-size:.88rem; margin:0 0 1.35rem; }
+.acceso label { font-size:.8rem; margin:0 0 .35rem; }
+.entrada-campo { display:flex; align-items:center; gap:10px; min-height:50px; margin-bottom:.95rem; padding:0 12px; border:1px solid transparent; background:#f1f5f9; border-radius:12px; }
+.entrada-campo:focus-within { background:white; border-color:#0284c7; box-shadow:0 0 0 3px #0284c71c; }
+.entrada-campo input { flex:1; min-width:0; border:0; padding:.45rem 0; background:transparent; outline:none; }
+.entrada-campo > span { color:#64748b; }
+.ver-clave { background:transparent; color:#52627b; border:0; padding:.45rem; }
+.ver-clave:hover { background:#e2e8f0; color:#0f2c44; }
+.ojo { display:block; width:1.05rem; height:.69rem; border:2px solid currentColor; border-radius:70% 20%; transform:rotate(45deg); position:relative; }
+.ojo::after { content:""; position:absolute; width:.25rem; height:.25rem; border-radius:50%; background:currentColor; inset:0; margin:auto; }
+.ver-clave:not(.visible) .ojo::before { content:""; position:absolute; inset:42% -3px auto; height:2px; background:currentColor; }
+.ingresar { width:100%; min-height:48px; border-radius:24px; background:#0f2c44; border:0; font-weight:750; box-shadow:0 10px 20px #0f2c4438; }
+.ingresar:hover { background:#1e3a5f; }
+.recuperar { display:block; margin:0 0 1rem; text-align:right; color:#0369a1; font-size:.82rem; }
+.mensaje-acceso { color:#9e3026; }
+.registro-enlace { text-align:center; font-size:.84rem; margin:1rem 0 0; color:#52627b; }
+.registro-enlace button { border:0; background:none; color:#a44c06; padding:.2rem; text-decoration:underline; }
+#alta label :is(input:not([type=checkbox]),select) { display:block; width:100%; margin-top:.3rem; }
+#alta fieldset { border:0; padding:0; margin:1rem 0; }
+
+/* En pantalla estrecha, el inicio de sesión queda antes de la presentación. */
+@media(max-width:760px) { .entrada { grid-template-columns:1fr; } .lado-acceso { grid-row:1; min-height:85svh; } .lado-presentacion { padding:24px 16px; } }
+

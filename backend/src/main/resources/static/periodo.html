@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Periodos de cobro · HabitadEX</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.css">
+<script defer src="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.js"></script>
+<script defer src="/js/tabla-mdc.js"></script>
+<link rel="stylesheet" href="/css/global.css">
+<link rel="stylesheet" href="/css/periodo.css">
+<script defer src="/js/navbar.js"></script>
+<script defer src="/js/ambito.js"></script>
+<script defer src="/js/analitica.js"></script>
+<script defer src="/js/periodo.js"></script>
+</head>
+<body data-pagina="periodo">
+<aside id="navbar" aria-label="Navegación principal">
+</aside>
+<main>
+<h1>Periodos de cobro</h1>
+<p id="mensaje" role="status"></p>
+<section class="filtros" aria-label="Filtros">
+<label>Buscar <input id="buscar" type="search" placeholder="Buscar en la tabla">
+</label>
+<label>Estado <select id="filtro"><option value="">Todos</option></select>
+</label><button id="nuevo" type="button" hidden>Nuevo registro</button>
+</section>
+<section class="panel tabla mdc-data-table mdc-data-table--sticky-header"><div class="mdc-data-table__table-container"><table class="mdc-data-table__table" aria-label="Registros">
+<thead>
+<tr><th scope="col" data-columna="condominio">Condominio</th><th scope="col" data-columna="mes">Mes</th><th scope="col" data-columna="anio">Año</th><th scope="col" data-columna="fechaVencimiento">Fecha de vencimiento de los recibos</th><th scope="col" data-columna="estado">Estado</th><th scope="col" data-acciones>Acciones</th>
+</tr>
+</thead>
+<tbody id="filas">
+</tbody>
+</table></div><p id="vacio" hidden>Sin resultados.</p>
+</section>
+<template id="fila">
+<tr><td data-celda="condominio"></td><td data-celda="mes"></td><td data-celda="anio"></td><td data-celda="fechaVencimiento"></td><td data-celda="estado"><span class="etiqueta"></span></td><td data-acciones><button type="button" data-editar hidden>Editar</button><button type="button" data-eliminar hidden>Eliminar</button><button type="button" data-operacion="vista-previa" hidden>Vista previa</button><button type="button" data-operacion="liquidar" hidden>Liquidar</button><button type="button" data-operacion="cerrar" hidden>Cerrar</button><button type="button" data-operacion="revertir" hidden>Revertir</button></td>
+</tr>
+</template>
+<dialog id="editor" aria-labelledby="tituloEditor">
+<form id="formulario">
+<h2 id="tituloEditor">Periodos de cobro</h2>
+<div class="campos">
+<div class="campo">
+<label for="condominio">Condominio</label>
+<div class="control"><select name="condominio" id="condominio" required data-fk="condominios"><option value="">Seleccionar</option></select>
+</div>
+</div>
+<div class="campo">
+<label for="mes">Mes</label>
+<div class="control"><select name="mes" id="mes" required data-defecto="@mes" data-numero><option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option><option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option><option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select>
+</div>
+</div>
+<div class="campo">
+<label for="anio">Año</label>
+<div class="control"><input type="number" name="anio" id="anio" required min="2000" max="2100" data-defecto="@anio" step="1">
+</div>
+</div>
+<div class="campo">
+<label for="metodoReparto">Cómo repartir los gastos</label>
+<div class="control"><select name="metodoReparto" id="metodoReparto" required data-defecto="ALICUOTA"><option value="ALICUOTA">Según alícuota (% de participación)</option><option value="PARTES_IGUALES">Partes iguales (tarifa fija)</option></select>
+</div>
+</div>
+<div class="campo">
+<label for="fechaVencimiento">Fecha de vencimiento de los recibos</label>
+<div class="control"><input type="date" name="fechaVencimiento" id="fechaVencimiento">
+</div><small>Si la deja vacía se usa el día de vencimiento del condominio en el mes siguiente.</small>
+</div>
+</div><p data-error role="alert"></p>
+<div class="botones"><button type="button" data-cerrar>Cancelar</button><button type="submit">Guardar</button>
+</div>
+</form>
+</dialog>
+<dialog id="preLiquidacion">
+<template id="campoPreLiquidacion"><dt></dt><dd></dd></template>
+<h2>Vista previa de liquidación</h2><dl id="resumenLiquidacion"></dl>
+<form method="dialog"><button>Cerrar</button>
+</form>
+</dialog>
+</main>
+</body>
+</html>

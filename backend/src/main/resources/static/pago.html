@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pagos · HabitadEX</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.css">
+<script defer src="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.js"></script>
+<script defer src="/js/tabla-mdc.js"></script>
+<link rel="stylesheet" href="/css/global.css">
+<link rel="stylesheet" href="/css/pago.css">
+<script defer src="/js/navbar.js"></script>
+<script defer src="/js/ambito.js"></script>
+<script defer src="/js/analitica.js"></script>
+<script defer src="/js/pago.js"></script>
+</head>
+<body data-pagina="pago">
+<aside id="navbar" aria-label="Navegación principal">
+</aside>
+<main>
+<h1>Pagos</h1>
+<p id="mensaje" role="status"></p>
+<section class="filtros" aria-label="Filtros">
+<label>Buscar <input id="buscar" type="search" placeholder="Buscar en la tabla">
+</label>
+<label>Estado <select id="filtro"><option value="">Todos</option></select>
+</label><button id="nuevo" type="button" hidden>Nuevo registro</button>
+</section>
+<section class="panel tabla mdc-data-table mdc-data-table--sticky-header"><div class="mdc-data-table__table-container"><table class="mdc-data-table__table" aria-label="Registros">
+<thead>
+<tr><th scope="col" data-columna="recibo">Recibo (solo con saldo pendiente)</th><th scope="col" data-columna="persona">¿Quién pagó?</th><th scope="col" data-columna="fechaPago">Fecha y hora del pago</th><th scope="col" data-columna="monto">Monto (S/)</th><th scope="col" data-columna="metodoPago">Método de pago</th><th scope="col" data-columna="estado">Estado</th><th scope="col" data-acciones>Acciones</th>
+</tr>
+</thead>
+<tbody id="filas">
+</tbody>
+</table></div><p id="vacio" hidden>Sin resultados.</p>
+</section>
+<template id="fila">
+<tr><td data-celda="recibo"></td><td data-celda="persona"></td><td data-celda="fechaPago"></td><td data-celda="monto"></td><td data-celda="metodoPago"></td><td data-celda="estado"><span class="etiqueta"></span></td><td data-acciones><button type="button" data-editar hidden>Editar</button><button type="button" data-eliminar hidden>Eliminar</button><a data-comprobante hidden>Comprobante</a><button type="button" data-operacion="validar" hidden>Validar</button><button type="button" data-operacion="rechazar" hidden>Rechazar</button></td>
+</tr>
+</template>
+<dialog id="editor" aria-labelledby="tituloEditor">
+<form id="formulario">
+<h2 id="tituloEditor">Pagos</h2>
+<div class="campos">
+<div class="campo">
+<label for="recibo">Recibo (solo con saldo pendiente)</label>
+<div class="control"><select name="recibo" id="recibo" required data-fk="recibos"><option value="">Seleccionar</option></select>
+</div>
+</div>
+<div class="campo">
+<label for="persona">¿Quién pagó?</label>
+<div class="control"><select name="persona" id="persona" data-fk="personas"><option value="">Seleccionar</option></select>
+</div>
+</div>
+<div class="campo">
+<label for="fechaPago">Fecha y hora del pago</label>
+<div class="control"><input type="datetime-local" name="fechaPago" id="fechaPago" required data-no-futura data-defecto="@ahora">
+</div>
+</div>
+<div class="campo">
+<label for="monto">Importe exacto de la cuota (S/)</label>
+<div class="control"><input type="number" name="monto" id="monto" required min="0.01" max="9999999" step="0.01">
+</div>
+</div>
+<div class="campo">
+<label for="metodoPago">Método de pago</label>
+<div class="control"><select name="metodoPago" id="metodoPago" required data-defecto="TRANSFERENCIA"><option value="TRANSFERENCIA">Transferencia</option><option value="DEPOSITO">Depósito</option><option value="YAPE_PLIN">Yape / Plin</option><option value="TARJETA">Tarjeta</option><option value="EFECTIVO">Efectivo</option></select>
+</div>
+</div>
+<div class="campo">
+<label for="nroOperacion">N.º de operación</label>
+<div class="control"><input type="text" name="nroOperacion" id="nroOperacion" maxlength="30" pattern="[A-Z0-9\-]{4,30}">
+</div>
+</div>
+<div class="campo">
+<label for="archivoComprobante">Comprobante (foto o PDF, máx. 5 MB)</label>
+<div class="control"><input type="file" name="archivoComprobante" id="archivoComprobante" accept=".jpg,.jpeg,.png,.pdf">
+</div><small>Opcional. Si edita el pago y no elige archivo, se conserva el anterior.</small>
+</div>
+<div class="campo">
+<label for="observacion">Observación</label>
+<div class="control"><textarea name="observacion" id="observacion" maxlength="200"></textarea>
+</div>
+</div>
+</div><p data-error role="alert"></p>
+<div class="botones"><button type="button" data-cerrar>Cancelar</button><button type="submit">Guardar</button>
+</div>
+</form>
+</dialog>
+</main>
+</body>
+</html>

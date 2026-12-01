@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usuarios · HabitadEX</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.css">
+<script defer src="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.js"></script>
+<script defer src="/js/tabla-mdc.js"></script>
+<link rel="stylesheet" href="/css/global.css">
+<link rel="stylesheet" href="/css/usuario.css">
+<script defer src="/js/navbar.js"></script>
+<script defer src="/js/ambito.js"></script>
+<script defer src="/js/analitica.js"></script>
+<script defer src="/js/usuario.js"></script>
+</head>
+<body data-pagina="usuario">
+<aside id="navbar" aria-label="Navegación principal">
+</aside>
+<main>
+<h1>Usuarios</h1>
+<p id="mensaje" role="status"></p>
+<section class="filtros" aria-label="Filtros">
+<label>Buscar <input id="buscar" type="search" placeholder="Buscar en la tabla">
+</label>
+<label>Estado <select id="filtro"><option value="">Todos</option></select>
+</label><button id="nuevo" type="button" hidden>Nuevo registro</button><button id="crearEmpleado" type="button">Crear cuenta de empleado</button>
+</section>
+<section class="panel tabla mdc-data-table mdc-data-table--sticky-header"><div class="mdc-data-table__table-container"><table class="mdc-data-table__table" aria-label="Registros">
+<thead>
+<tr><th scope="col" data-columna="nombre">Nombre</th><th scope="col" data-columna="correo">Correo</th><th scope="col" data-columna="rol">Rol</th><th scope="col" data-columna="estado">Estado</th><th scope="col" data-columna="ultimoAcceso">Último acceso</th><th scope="col" data-acciones>Acciones</th>
+</tr>
+</thead>
+<tbody id="filas">
+</tbody>
+</table></div><p id="vacio" hidden>Sin resultados.</p>
+</section>
+<template id="fila">
+<tr><td data-celda="nombre"></td><td data-celda="correo"></td><td data-celda="rol"></td><td data-celda="estado"><span class="etiqueta"></span></td><td data-celda="ultimoAcceso"></td><td data-acciones><button type="button" data-editar hidden>Editar</button><button type="button" data-eliminar hidden>Eliminar</button><button type="button" data-operacion="gestionar">Gestionar</button></td>
+</tr>
+</template>
+<dialog id="cuentaEditor" aria-labelledby="tituloCuenta">
+<h2 id="tituloCuenta">Cuenta de empleado</h2>
+<form id="cuentaForm" novalidate>
+<div class="campos">
+<label id="campoEmpleado">Empleado<select id="empleadoCuenta" name="empleado" required></select>
+</label>
+<label id="campoCorreo">Correo<input id="correoCuenta" name="correo" type="email" required maxlength="190">
+</label>
+<label>Rol<select id="rolCuenta" name="rol" required></select>
+</label>
+<label>Estado<select name="estado"><option value="ACTIVO">Activa</option><option value="INACTIVO">Inactiva</option><option value="PENDIENTE" disabled>Pendiente</option></select>
+</label>
+<label>Contraseña<input name="clave" type="password" minlength="12" maxlength="128" autocomplete="new-password">
+</label>
+</div>
+<p data-error role="alert"></p>
+<div class="botones"><button type="button" id="cerrarCuenta">Cancelar</button><button>Guardar cuenta</button>
+</div>
+</form>
+</dialog>
+</main>
+</body>
+</html>

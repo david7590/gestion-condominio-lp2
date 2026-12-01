@@ -1,0 +1,3 @@
+/* Acento del gráfico y énfasis en la columna que identifica los registros de este módulo. */
+body[data-pagina="bitacora"] .analitica { --analitica-acento:#be123c; }
+body[data-pagina="bitacora"] [data-celda="accion"] { font-weight:650; color:#1e3a5f; }

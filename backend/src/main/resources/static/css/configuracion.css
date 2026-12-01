@@ -1,0 +1,16 @@
+/* Pestañas y formularios administrativos mantienen la jerarquía visual de HabitadEX. */
+.pestanas { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
+.pestanas button { color:#334155; background:white; border-color:#d9e2ee; border-radius:9px; }
+.pestanas button[aria-pressed=true] { background:#4f46e5; border-color:#4f46e5; color:white; }
+.ajustes { max-width:76rem; padding:clamp(1rem,3vw,1.7rem); }
+.ajustes label :is(input:not([type=checkbox]),select,textarea),.ajustes meter { display:block; width:100%; margin-top:.35rem; }
+.ajustes h3 { margin-top:1.4rem; }
+.ajustes meter { height:12px; }
+.ajustes small,.ayuda-config { color:var(--muted); font-size:.87rem; }
+.regla-condominio { max-width:28rem; margin-bottom:1rem; }
+.regla-check { margin-top:1rem; }
+/* Los editores de mensajes se distribuyen en columnas cuando hay espacio. */
+.plantillas-campos { grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); }
+.plantilla-item { padding:10px; border:1px solid var(--linea); border-radius:9px; }
+.plantilla-item button { margin-top:.45rem; font-size:.85rem; }
+

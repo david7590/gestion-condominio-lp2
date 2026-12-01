@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reportes · HabitadEX</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.css">
+<script defer src="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.js"></script>
+<script defer src="/js/tabla-mdc.js"></script>
+<link rel="stylesheet" href="/css/global.css">
+<link rel="stylesheet" href="/css/reportes.css">
+<script defer src="/js/navbar.js"></script>
+<script defer src="/js/ambito.js"></script>
+<script defer src="/js/analitica.js"></script>
+<script defer src="/js/reportes.js"></script>
+</head>
+<body data-pagina="reportes">
+<aside id="navbar" aria-label="Navegación principal">
+</aside>
+<main>
+<h1>Reportes</h1>
+<button type="button" id="avisoReportes" class="boton-whatsapp" hidden>💬 Aviso WhatsApp</button>
+<p id="mensaje" role="status"></p>
+<section aria-labelledby="ocupacionTitulo">
+<h2 id="ocupacionTitulo">Ocupación, limpieza y tarifas</h2>
+<label>Buscar unidades <input id="buscarOcupacion" type="search"></label>
+<div class="filtros">
+<label>Condominio<select id="condominio"><option value="">Todos</option></select>
+</label>
+<label>Disponibilidad<select id="disponibilidad"><option value="">Todas</option><option value="1">Libre</option><option value="2">Ocupada</option><option value="3">Mantenimiento</option></select>
+</label>
+<label>Limpieza<select id="limpieza"><option value="">Todas</option><option value="1">Limpio</option><option value="2">Sucio</option></select>
+</label>
+</div>
+<p id="resumen" class="resumen"></p>
+<div class="tabla panel mdc-data-table mdc-data-table--sticky-header"><div class="mdc-data-table__table-container"><table class="mdc-data-table__table" aria-label="Registros">
+<thead>
+<tr><th>Condominio</th><th>Bloque</th><th>Unidad</th><th>Disponibilidad</th><th>Limpieza</th><th data-numerico>Tarifa</th>
+</tr>
+</thead>
+<tbody id="ocupacion">
+</tbody>
+</table></div>
+<p id="sinOcupacion" hidden>No hay unidades que coincidan con los filtros.</p>
+</div>
+</section>
+<section id="recordatorios" aria-labelledby="recordatoriosTitulo" hidden>
+<h2 id="recordatoriosTitulo">Recordatorios de recibos</h2>
+<label>Buscar recibos, unidades o responsables <input id="buscarRecibos" type="search"></label>
+<div class="filtros">
+<label>Condominio<select id="condominioCorreo"><option value="">Todos</option></select>
+</label>
+<label>Torre<select id="torreCorreo"><option value="">Todas</option></select>
+</label>
+<label>Estado<select id="estadoCorreo"><option value="">Todos</option><option value="Por vencer">Por vencer</option><option value="Vencido">Vencido</option></select>
+</label><button id="enviarSeleccion" disabled>Enviar a seleccionados</button>
+</div>
+<p id="resultadoCorreo" role="status"></p>
+<div class="tabla panel mdc-data-table mdc-data-table--sticky-header"><div class="mdc-data-table__table-container"><table class="mdc-data-table__table" aria-label="Registros">
+<thead>
+<tr><th data-seleccion>Selección</th><th>Unidad</th><th>Bloque</th><th>Responsable</th><th>Correo</th><th>N.º de recibo</th><th>Vencimiento</th><th data-numerico>Saldo</th><th>Estado</th><th data-acciones>Acción</th>
+</tr>
+</thead>
+<tbody id="pendientes">
+</tbody>
+</table></div>
+<p id="sinDeudas" hidden>No hay recibos pendientes que coincidan con los filtros.</p>
+</div>
+</section>
+<template id="filaOcupacion">
+<tr><td></td><td></td><td></td><td><span class="etiqueta"></span></td><td><span class="etiqueta"></span></td><td></td>
+</tr>
+</template>
+<template id="filaPendiente">
+<tr><td><input type="checkbox"></td><td data-dato></td><td data-dato></td><td data-dato></td><td data-dato></td><td data-dato></td><td data-dato></td><td data-dato></td><td data-dato></td><td data-acciones><button type="button">Enviar recordatorio</button><button type="button" class="boton-whatsapp" data-whatsapp>WhatsApp</button></td>
+</tr>
+</template>
+</main>
+</body>
+</html>
